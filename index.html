@@ -172,6 +172,9 @@
             box-shadow: 0 3px 8px rgba(0,0,0,0.05);
             transition: all 0.3s ease;
             border: 1px solid #eee;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
         }
         
         .medication-item:hover {
@@ -181,6 +184,7 @@
         
         .medication-info {
             flex-grow: 1;
+            pointer-events: none;
         }
         
         .med-name {
@@ -206,6 +210,7 @@
             position: relative;
             margin-right: 10px;
             min-width: 60px;
+            pointer-events: auto;
         }
         
         .checkbox-container input {
@@ -229,6 +234,9 @@
             transition: all 0.3s ease;
             border: 2px solid #ddd;
             cursor: pointer;
+            pointer-events: auto;
+            position: relative;
+            z-index: 2;
         }
         
         .checkbox-container input:checked ~ .checkmark {
@@ -551,7 +559,6 @@
             border-right: 4px solid var(--purple);
         }
         
-        /* تحسينات لـ Checkboxes */
         .checkmark:hover {
             background-color: #e0e0e0;
         }
@@ -564,7 +571,6 @@
             background-color: rgba(46, 204, 113, 0.05);
         }
         
-        /* إضافة مؤشر الحفظ التلقائي */
         .save-indicator {
             position: fixed;
             bottom: 20px;
@@ -591,7 +597,6 @@
             100% { opacity: 0; transform: translateY(-10px); }
         }
         
-        /* إضافة مؤشر حالة Firebase */
         .firebase-status {
             position: fixed;
             bottom: 20px;
@@ -629,7 +634,6 @@
             background-color: var(--warning);
         }
         
-        /* أنماط الإشعارات */
         .notification-badge {
             position: absolute;
             top: -8px;
@@ -657,7 +661,6 @@
             margin-left: 10px;
         }
         
-        /* زر الإذن بالإشعارات */
         .notification-permission-btn {
             width: 100%;
             margin-top: 10px;
@@ -738,7 +741,6 @@
             border-radius: 50%;
         }
         
-        /* أنماط التقويم */
         .calendar-container {
             background: white;
             border-radius: 15px;
@@ -908,7 +910,6 @@
             background: var(--secondary);
         }
         
-        /* زر إظهار/إخفاء التقويم */
         .calendar-toggle-btn {
             margin-bottom: 15px;
             width: 100%;
@@ -923,7 +924,6 @@
             transform: rotate(180deg);
         }
         
-        /* مؤشر التذكير القادم */
         .next-reminder {
             background: linear-gradient(135deg, var(--notification), #ff9800);
             color: white;
@@ -934,6 +934,27 @@
             font-weight: bold;
             box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
             animation: pulse 2s infinite;
+        }
+        
+        /* تحسينات الـ checkbox */
+        .medication-item:hover .checkbox-container .checkmark {
+            background-color: #e0e0e0;
+            transform: scale(1.05);
+        }
+        
+        .medication-item.checked:hover .checkbox-container .checkmark {
+            background-color: #2ecc71;
+            transform: scale(1.05);
+        }
+        
+        /* زر إصلاح مربعات الاختيار */
+        .btn-fix {
+            background: var(--orange);
+            margin-top: 10px;
+        }
+        
+        .btn-fix:hover {
+            background: #d35400;
         }
     </style>
 </head>
@@ -1073,6 +1094,9 @@
                         </button>
                         <button class="btn" id="test-notification" style="margin-top: 10px; width: 100%;">
                             <i class="fas fa-play"></i> اختبار الإشعار
+                        </button>
+                        <button class="btn btn-fix" id="fix-checkboxes" style="margin-top: 10px; width: 100%;">
+                            <i class="fas fa-wrench"></i> إصلاح مربعات الاختيار
                         </button>
                     </div>
                 </div>
@@ -1565,8 +1589,8 @@
             calendarVisible: false,
             notificationsEnabled: true,
             notificationSettings: {
-                reminderBefore: 10, // دقائق قبل الموعد
-                reminderRepeat: 15, // دقائق بين التكرار
+                reminderBefore: 10,
+                reminderRepeat: 15,
                 reminderSound: "default",
                 permissionGranted: false
             },
@@ -1662,47 +1686,198 @@
             
             // بدء نظام التذكيرات
             startReminderSystem();
+            
+            // منع النقر المزدوج
+            preventDoubleClick();
         });
+
+        // منع النقر المزدوج والانتشار
+        function preventDoubleClick() {
+            document.addEventListener('click', function(e) {
+                // إذا كان النقر على عنصر medication-item، تأكد من أنه ليس checkbox
+                if (e.target.closest('.medication-item') && !e.target.matches('input[type="checkbox"]') && !e.target.matches('.checkmark')) {
+                    const medicationItem = e.target.closest('.medication-item');
+                    const checkbox = medicationItem.querySelector('input[type="checkbox"]');
+                    if (checkbox) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        checkbox.checked = !checkbox.checked;
+                        checkbox.dispatchEvent(new Event('change'));
+                    }
+                }
+            }, true);
+        }
+
+        // دالة إعادة تهيئة الـ checkboxes
+        function reinitializeCheckboxes() {
+            const allCheckboxes = document.querySelectorAll('.med-checkbox');
+            allCheckboxes.forEach(checkbox => {
+                const newCheckbox = checkbox.cloneNode(true);
+                checkbox.parentNode.replaceChild(newCheckbox, checkbox);
+            });
+            
+            initCheckboxes();
+            
+            // تحديث واجهة المستخدم
+            allMedications.forEach(med => {
+                const checkbox = document.getElementById(med.id);
+                if (checkbox) {
+                    const medKey = `${med.name}-${med.time}`;
+                    if (appData.medications[medKey]) {
+                        checkbox.checked = true;
+                        updateMedicationUI(checkbox, false);
+                    }
+                }
+            });
+            
+            showNotyNotification('تم الإصلاح', 'تم إصلاح مربعات الاختيار بنجاح', 'success');
+        }
+
+        // إضافة أحداث لمربعات الاختيار - نسخة معدلة
+        function initCheckboxes() {
+            allMedications.forEach(med => {
+                const checkbox = document.getElementById(med.id);
+                if (checkbox) {
+                    // إزالة أي أحداث سابقة لمنع التكرار
+                    const newCheckbox = checkbox.cloneNode(true);
+                    checkbox.parentNode.replaceChild(newCheckbox, checkbox);
+                    const updatedCheckbox = document.getElementById(med.id);
+                    
+                    updatedCheckbox.addEventListener('change', function(e) {
+                        e.stopPropagation();
+                        handleCheckboxChange(this);
+                    });
+                    
+                    // إضافة حدث للنقر على العنصر الرئيسي
+                    const medicationItem = updatedCheckbox.closest('.medication-item');
+                    const checkmark = updatedCheckbox.nextElementSibling;
+                    
+                    if (checkmark) {
+                        checkmark.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            e.preventDefault();
+                            updatedCheckbox.checked = !updatedCheckbox.checked;
+                            updatedCheckbox.dispatchEvent(new Event('change'));
+                        });
+                    }
+                }
+            });
+        }
+
+        // دالة منفصلة للتعامل مع تغيير الـ checkbox
+        function handleCheckboxChange(checkbox) {
+            const medicationItem = checkbox.closest('.medication-item');
+            const medName = checkbox.getAttribute('data-med');
+            const time = checkbox.getAttribute('data-time');
+            const medKey = `${medName}-${time}`;
+            
+            // إعادة تعليم جميع العناصر أولاً
+            medicationItem.classList.remove('status-taken', 'status-missed', 'checked');
+            
+            if (checkbox.checked) {
+                medicationItem.classList.add('status-taken', 'checked');
+                appData.medications[medKey] = {
+                    taken: true,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // إضافة إلى السجل
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const historyEntry = {
+                    medication: medName,
+                    status: 'taken',
+                    time: timeString,
+                    timestamp: now.toISOString(),
+                    by: appData.patientName || 'مستخدم'
+                };
+                appData.history.unshift(historyEntry);
+                if (appData.history.length > 20) appData.history = appData.history.slice(0, 20);
+                updateHistoryList();
+            } else {
+                medicationItem.classList.add('status-missed');
+                delete appData.medications[medKey];
+                
+                // إضافة إلى السجل
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const historyEntry = {
+                    medication: medName,
+                    status: 'missed',
+                    time: timeString,
+                    timestamp: now.toISOString(),
+                    by: appData.patientName || 'مستخدم'
+                };
+                appData.history.unshift(historyEntry);
+                if (appData.history.length > 20) appData.history = appData.history.slice(0, 20);
+                updateHistoryList();
+            }
+            
+            // تحديث التقدم
+            updateProgress();
+            
+            // حفظ البيانات
+            autoSaveData();
+            
+            // تحديث التذكيرات
+            updateReminders();
+        }
+
+        // تحديث واجهة الدواء - نسخة معدلة
+        function updateMedicationUI(checkbox, saveData = true) {
+            const medicationItem = checkbox.closest('.medication-item');
+            const medName = checkbox.getAttribute('data-med');
+            const time = checkbox.getAttribute('data-time');
+            const medKey = `${medName}-${time}`;
+            
+            // إزالة جميع الحالات أولاً
+            medicationItem.classList.remove('status-taken', 'status-missed', 'checked');
+            
+            if (checkbox.checked) {
+                medicationItem.classList.add('status-taken', 'checked');
+                appData.medications[medKey] = {
+                    taken: true,
+                    timestamp: new Date().toISOString()
+                };
+            } else {
+                medicationItem.classList.add('status-missed');
+                delete appData.medications[medKey];
+            }
+            
+            if (saveData) {
+                autoSaveData();
+            }
+        }
 
         // تهيئة نظام الإشعارات
         function initNotifications() {
-            // تحديث إعدادات الإشعارات
             updateNotificationSettings();
-            
-            // تحديث قائمة التذكيرات اليوم
             updateTodayNotifications();
-            
-            // تحديث مؤشر التذكير القادم
             updateNextReminder();
         }
 
         // بدء نظام التذكيرات
         function startReminderSystem() {
-            // إيقاف أي فاصل زمني سابق
             if (notificationInterval) {
                 clearInterval(notificationInterval);
             }
             
-            // فحص التذكيرات كل دقيقة
             notificationInterval = setInterval(() => {
                 checkReminders();
                 updateUpcomingTimeSlots();
-            }, 60000); // كل دقيقة
+            }, 60000);
             
-            // فحص التذكيرات فوراً
             checkReminders();
             updateUpcomingTimeSlots();
         }
 
         // تحديث إعدادات الإشعارات
         function updateNotificationSettings() {
-            // تحميل الإعدادات المحفوظة
             const savedSettings = localStorage.getItem('notificationSettings');
             if (savedSettings) {
                 appData.notificationSettings = JSON.parse(savedSettings);
             }
             
-            // تحديث واجهة المستخدم
             document.getElementById('enable-notifications').checked = appData.notificationsEnabled;
             document.getElementById('reminder-before').value = appData.notificationSettings.reminderBefore;
             document.getElementById('reminder-repeat').value = appData.notificationSettings.reminderRepeat;
@@ -1717,7 +1892,6 @@
             const currentHour = now.getHours();
             const currentMinute = now.getMinutes();
             
-            // البحث عن الأدوية القادمة
             medicationTimes.forEach(timeSlot => {
                 const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
                 const hasUntakenMeds = medsInSlot.some(med => {
@@ -1727,15 +1901,13 @@
                 
                 if (!hasUntakenMeds) return;
                 
-                // حساب وقت التذكير
                 const reminderTime = new Date();
                 reminderTime.setHours(timeSlot.hour);
                 reminderTime.setMinutes(timeSlot.minute - appData.notificationSettings.reminderBefore);
                 reminderTime.setSeconds(0);
                 
-                // إذا كان وقت التذكير قريب (في حدود دقيقة)
                 const timeDiff = Math.abs(reminderTime - now);
-                if (timeDiff < 60000) { // أقل من دقيقة
+                if (timeDiff < 60000) {
                     sendReminderNotification(timeSlot, medsInSlot);
                 }
             });
@@ -1743,7 +1915,6 @@
 
         // إرسال إشعار تذكير
         function sendReminderNotification(timeSlot, medications) {
-            // قائمة الأدوية التي لم تؤخذ
             const untakenMeds = medications.filter(med => {
                 const medKey = `${med.name}-${timeSlot.time}`;
                 return !appData.medications[medKey];
@@ -1751,18 +1922,13 @@
             
             if (untakenMeds.length === 0) return;
             
-            // إنشاء رسالة الإشعار
             const medNames = untakenMeds.map(med => med.name).join(', ');
             const title = `⏰ وقت الأدوية - ${timeSlot.name}`;
             const body = `يجب أخذ: ${medNames}`;
             
-            // إرسال إشعار Noty
             showNotyNotification(title, body, 'warning');
-            
-            // محاولة إرسال إشعار المتصفح
             sendBrowserNotification(title, body);
             
-            // حفظ في السجل
             const historyEntry = {
                 type: 'reminder',
                 time: new Date().toLocaleTimeString('ar-EG'),
@@ -1803,17 +1969,15 @@
 
         // إرسال إشعار المتصفح
         function sendBrowserNotification(title, body) {
-            // التحقق من إذن الإشعارات
             if (!("Notification" in window)) {
                 console.log("هذا المتصفح لا يدعم إشعارات سطح المكتب");
                 return;
             }
             
             if (Notification.permission === "granted") {
-                // إرسال الإشعار
                 const notification = new Notification(title, {
                     body: body,
-                    icon: '/icon.png', // يمكن تغييرها
+                    icon: '/icon.png',
                     badge: '/badge.png',
                     tag: 'medication-reminder',
                     renotify: true,
@@ -1821,13 +1985,11 @@
                     vibrate: [200, 100, 200]
                 });
                 
-                // حدث النقر على الإشعار
                 notification.onclick = function() {
                     window.focus();
                     notification.close();
                 };
             } else if (Notification.permission !== "denied") {
-                // طلب الإذن
                 Notification.requestPermission().then(permission => {
                     if (permission === "granted") {
                         appData.notificationSettings.permissionGranted = true;
@@ -1855,7 +2017,6 @@
             const now = new Date();
             const currentHour = now.getHours();
             
-            // تصفية الأوقات القادمة اليوم
             const upcomingTimes = medicationTimes.filter(time => time.hour > currentHour);
             
             if (upcomingTimes.length === 0) {
@@ -1868,7 +2029,6 @@
                 return;
             }
             
-            // إنشاء قائمة التذكيرات
             let html = '';
             upcomingTimes.forEach(timeSlot => {
                 const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
@@ -1907,13 +2067,12 @@
             const currentHour = now.getHours();
             const currentMinute = now.getMinutes();
             
-            // البحث عن أقرب تذكير
             let nextReminder = null;
             let nextReminderTime = null;
             
             medicationTimes.forEach(timeSlot => {
                 if (timeSlot.hour < currentHour || (timeSlot.hour === currentHour && timeSlot.minute <= currentMinute)) {
-                    return; // تخطي الأوقات الماضية
+                    return;
                 }
                 
                 const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
@@ -1939,7 +2098,6 @@
                 }
             });
             
-            // تحديث الواجهة
             const reminderElement = document.getElementById('next-reminder');
             if (nextReminder) {
                 const timeString = nextReminder.time.toLocaleTimeString('ar-EG', { 
@@ -1956,22 +2114,20 @@
             }
         }
 
-        // تحديث الأوقات القادمة (التأثير المرئي)
+        // تحديث الأوقات القادمة
         function updateUpcomingTimeSlots() {
             const now = new Date();
             const currentHour = now.getHours();
             const currentMinute = now.getMinutes();
             
-            // إزالة كلاس "upcoming" من جميع الأوقات
             document.querySelectorAll('.time-slot').forEach(slot => {
                 slot.classList.remove('upcoming');
             });
             
-            // البحث عن الأوقات القادمة في الساعة القادمة
             medicationTimes.forEach(timeSlot => {
                 const timeDiff = (timeSlot.hour * 60 + timeSlot.minute) - (currentHour * 60 + currentMinute);
                 
-                if (timeDiff > 0 && timeDiff <= 60) { // في الساعة القادمة
+                if (timeDiff > 0 && timeDiff <= 60) {
                     const slotElement = document.querySelector(`.time-slot[data-time="${timeSlot.time}"]`);
                     if (slotElement) {
                         slotElement.classList.add('upcoming');
@@ -1991,17 +2147,14 @@
         function initCalendar() {
             renderCalendar();
             
-            // حدث زر إظهار/إخفاء التقويم
             document.getElementById('calendar-toggle').addEventListener('click', function() {
                 toggleCalendar();
             });
             
-            // حدث زر إغلاق التقويم
             document.getElementById('calendar-close').addEventListener('click', function() {
                 hideCalendar();
             });
             
-            // أحداث التنقل في التقويم
             document.getElementById('calendar-prev').addEventListener('click', function() {
                 currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
                 renderCalendar();
@@ -2053,10 +2206,8 @@
             const calendarGrid = document.getElementById('calendar-grid');
             const monthYearElement = document.getElementById('calendar-month-year');
             
-            // تهيئة التقويم
             calendarGrid.innerHTML = '';
             
-            // عرض أسماء الأيام
             const daysOfWeek = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
             daysOfWeek.forEach(day => {
                 const dayElement = document.createElement('div');
@@ -2065,18 +2216,15 @@
                 calendarGrid.appendChild(dayElement);
             });
             
-            // تحديد أول وآخر يوم من الشهر
             const year = currentCalendarDate.getFullYear();
             const month = currentCalendarDate.getMonth();
             
             const firstDayOfMonth = new Date(year, month, 1);
             const lastDayOfMonth = new Date(year, month + 1, 0);
             
-            // حساب اليوم الذي يبدأ فيه الشهر
             let startDay = firstDayOfMonth.getDay();
             startDay = startDay === 0 ? 6 : startDay - 1;
             
-            // عرض الأيام الفارغة قبل بداية الشهر
             const prevMonthLastDay = new Date(year, month, 0).getDate();
             for (let i = startDay - 1; i >= 0; i--) {
                 const dayElement = document.createElement('div');
@@ -2085,7 +2233,6 @@
                 calendarGrid.appendChild(dayElement);
             }
             
-            // عرض أيام الشهر الحالي
             const today = new Date();
             const isToday = (day) => {
                 return day === today.getDate() && 
@@ -2126,7 +2273,6 @@
                 calendarGrid.appendChild(dayElement);
             }
             
-            // عرض الأيام الفارغة بعد نهاية الشهر
             const totalCells = 42;
             const daysSoFar = startDay + lastDayOfMonth.getDate();
             const remainingCells = totalCells - daysSoFar;
@@ -2138,7 +2284,6 @@
                 calendarGrid.appendChild(dayElement);
             }
             
-            // تحديث عنوان الشهر والسنة
             const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
                               'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
             monthYearElement.textContent = `${monthNames[month]} ${year}`;
@@ -2172,7 +2317,6 @@
                 firebaseApp = firebase.initializeApp(firebaseConfig);
                 db = firebase.firestore();
                 
-                // محاولة تهيئة الرسائل (قد لا تعمل على كل المتصفحات)
                 try {
                     messaging = firebase.messaging();
                     initFirebaseMessaging();
@@ -2180,7 +2324,6 @@
                     console.log("Firebase Messaging غير مدعوم في هذا المتصفح");
                 }
                 
-                // اختبار الاتصال
                 db.collection("test").doc("test").get()
                     .then(() => {
                         appData.isFirebaseConnected = true;
@@ -2199,9 +2342,8 @@
             }
         }
 
-        // تهيئة Firebase Messaging للإشعارات السحابية
+        // تهيئة Firebase Messaging
         function initFirebaseMessaging() {
-            // طلب الإذن للإشعارات
             messaging.requestPermission()
                 .then(() => {
                     console.log("✅ تم منح إذن الإشعارات");
@@ -2209,13 +2351,11 @@
                 })
                 .then((token) => {
                     console.log("🔑 Token:", token);
-                    // يمكن حفظ التوكن لإرسال إشعارات سحابية
                 })
                 .catch((error) => {
                     console.log("❌ لم يتم منح إذن الإشعارات:", error);
                 });
             
-            // استقبال الإشعارات عند فتح التطبيق
             messaging.onMessage((payload) => {
                 console.log("📩 تم استقبال إشعار:", payload);
                 showNotyNotification(
@@ -2226,7 +2366,7 @@
             });
         }
 
-        // تحديث حالة Firebase في الواجهة
+        // تحديث حالة Firebase
         function updateFirebaseStatus(isConnected) {
             const statusElement = document.getElementById('firebase-status');
             const shareStatusElement = document.getElementById('share-status');
@@ -2265,7 +2405,6 @@
                         localStorage.setItem('medicationTrackerData', JSON.stringify(appData));
                         showSyncNotification("تم تحديث البيانات من الخادم");
                         
-                        // تحديث التذكيرات بعد المزامنة
                         updateReminders();
                     }
                 }, (error) => {
@@ -2338,7 +2477,6 @@
                 appData.caregiverName = data.caregiverName;
             }
             
-            // تحديث إعدادات الإشعارات
             if (data.notificationSettings) {
                 appData.notificationSettings = data.notificationSettings;
                 updateNotificationSettings();
@@ -2372,7 +2510,6 @@
                 updateHistoryList();
             }
             
-            // تحديث التذكيرات
             updateReminders();
         }
 
@@ -2421,11 +2558,10 @@
                 document.getElementById('share-link-container').classList.add('active');
             }
             
-            // تهيئة نظام الإشعارات
             initNotifications();
         }
 
-        // الحفظ التلقائي للبيانات
+        // الحفظ التلقائي
         async function autoSaveData() {
             appData.lastSave = new Date().toISOString();
             localStorage.setItem('medicationTrackerData', JSON.stringify(appData));
@@ -2439,7 +2575,7 @@
             }
         }
 
-        // حفظ البيانات يدويًا
+        // حفظ يدوي
         async function manualSaveData() {
             await autoSaveData();
             showNotyNotification('تم الحفظ', 'تم حفظ البيانات بنجاح!', 'success');
@@ -2482,56 +2618,6 @@
             document.getElementById('current-date').textContent = now.toLocaleDateString('ar-EG', options);
         }
 
-        // إضافة أحداث لمربعات الاختيار
-        function initCheckboxes() {
-            allMedications.forEach(med => {
-                const checkbox = document.getElementById(med.id);
-                if (checkbox) {
-                    checkbox.addEventListener('change', function() {
-                        updateMedicationUI(this, true);
-                        updateProgress();
-                        updateHistory(this);
-                        updateReminders(); // تحديث التذكيرات بعد تغيير حالة الدواء
-                    });
-                    
-                    const checkmark = checkbox.nextElementSibling;
-                    if (checkmark) {
-                        checkmark.addEventListener('click', function() {
-                            checkbox.checked = !checkbox.checked;
-                            checkbox.dispatchEvent(new Event('change'));
-                        });
-                    }
-                }
-            });
-        }
-
-        // تحديث واجهة الدواء
-        function updateMedicationUI(checkbox, saveData = true) {
-            const medicationItem = checkbox.closest('.medication-item');
-            const medName = checkbox.getAttribute('data-med');
-            const time = checkbox.getAttribute('data-time');
-            const medKey = `${medName}-${time}`;
-            
-            if (checkbox.checked) {
-                medicationItem.classList.add('status-taken');
-                medicationItem.classList.remove('status-missed');
-                medicationItem.classList.add('checked');
-                appData.medications[medKey] = {
-                    taken: true,
-                    timestamp: new Date().toISOString()
-                };
-            } else {
-                medicationItem.classList.add('status-missed');
-                medicationItem.classList.remove('status-taken');
-                medicationItem.classList.remove('checked');
-                delete appData.medications[medKey];
-            }
-            
-            if (saveData) {
-                autoSaveData();
-            }
-        }
-
         // تحديث التقدم
         function updateProgress() {
             const totalMeds = allMedications.length;
@@ -2544,30 +2630,6 @@
             document.getElementById('taken-count-display').textContent = takenMeds;
             document.getElementById('remaining-count-display').textContent = remainingMeds;
             document.getElementById('progress-fill').style.width = `${progressPercent}%`;
-        }
-
-        // تحديث السجل
-        function updateHistory(checkbox) {
-            const medName = checkbox.getAttribute('data-med');
-            const isChecked = checkbox.checked;
-            const now = new Date();
-            const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-            
-            const historyEntry = {
-                medication: medName,
-                status: isChecked ? 'taken' : 'missed',
-                time: timeString,
-                timestamp: now.toISOString(),
-                by: appData.patientName || 'مستخدم'
-            };
-            
-            appData.history.unshift(historyEntry);
-            
-            if (appData.history.length > 20) {
-                appData.history = appData.history.slice(0, 20);
-            }
-            
-            updateHistoryList();
         }
 
         // تحديث قائمة السجل
@@ -2594,7 +2656,7 @@
                 
                 historyItem.innerHTML = `
                     <div class="history-time">${entry.time}</div>
-                    <div class="history-med">${entry.medication}</div>
+                    <div class="history-med">${entry.medication || entry.message || 'تذكير'}</div>
                     <div class="history-status ${statusClass}">${statusText}</div>
                 `;
                 
@@ -2611,6 +2673,7 @@
             document.getElementById('clear-history').addEventListener('click', clearHistory);
             document.getElementById('sync-now').addEventListener('click', syncNow);
             document.getElementById('export-data').addEventListener('click', exportData);
+            document.getElementById('fix-checkboxes').addEventListener('click', reinitializeCheckboxes);
             
             // أحداث الإشعارات
             document.getElementById('request-permission').addEventListener('click', requestNotificationPermission);
@@ -2699,13 +2762,11 @@
                 'info'
             );
             
-            // محاولة إرسال إشعار المتصفح
             sendBrowserNotification(
                 '🔔 اختبار الإشعارات',
                 'هذا إشعار اختبار لنظام تذكير الأدوية'
             );
             
-            // تشغيل صوت اختبار (إذا كان متاحاً)
             if (appData.notificationSettings.reminderSound !== 'none') {
                 playNotificationSound();
             }
@@ -2866,7 +2927,7 @@
             }
         }
 
-        // تشغيل التحقق من الرابط بعد تهيئة Firebase
+        // تشغيل التحقق من الرابط
         setTimeout(() => {
             checkUrlForPatientId();
         }, 1000);
