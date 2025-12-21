@@ -1,4 +1,3 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -28,6 +27,7 @@
             --purple: #9b59b6;
             --orange: #e67e22;
             --notification: #ff9800;
+            --caregiver: #9b59b6;
         }
         
         * {
@@ -79,6 +79,14 @@
             display: flex;
             align-items: center;
             gap: 10px;
+        }
+        
+        h4 {
+            color: var(--dark);
+            margin: 15px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         
         .header-info {
@@ -280,6 +288,14 @@
             margin: 15px 0;
         }
         
+        .caregiver-box {
+            background: #f3e5f5;
+            border-right: 4px solid var(--caregiver);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
         .input-group {
             margin-bottom: 15px;
         }
@@ -348,6 +364,14 @@
         
         .btn-notification:hover {
             background: #f57c00;
+        }
+        
+        .btn-caregiver {
+            background: var(--caregiver);
+        }
+        
+        .btn-caregiver:hover {
+            background: #8e44ad;
         }
         
         .progress-section {
@@ -551,6 +575,69 @@
             border-right: 4px solid var(--purple);
         }
         
+        .caregiver-status {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .status-dot.active {
+            background-color: var(--secondary);
+        }
+        
+        .status-dot.inactive {
+            background-color: var(--gray);
+        }
+        
+        .status-dot.error {
+            background-color: var(--warning);
+        }
+        
+        .caregiver-notification-history {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        
+        .notification-entry {
+            padding: 8px;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 0.85rem;
+        }
+        
+        .notification-entry.success {
+            background: rgba(46, 204, 113, 0.05);
+            border-right: 3px solid var(--secondary);
+        }
+        
+        .notification-entry.error {
+            background: rgba(231, 76, 60, 0.05);
+            border-right: 3px solid var(--warning);
+        }
+        
+        .notification-entry.pending {
+            background: rgba(255, 152, 0, 0.05);
+            border-right: 3px solid var(--notification);
+        }
+        
         /* تحسينات لـ Checkboxes */
         .checkmark:hover {
             background-color: #e0e0e0;
@@ -613,12 +700,6 @@
         
         .firebase-status.offline {
             border-right: 4px solid var(--warning);
-        }
-        
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
         }
         
         .status-dot.online {
@@ -765,164 +846,6 @@
             }
         }
         
-        .calendar-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #eee;
-        }
-        
-        .calendar-nav {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .calendar-nav-btn {
-            background: var(--light);
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .calendar-nav-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-        
-        .calendar-title {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--dark);
-        }
-        
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-        
-        .calendar-day-header {
-            text-align: center;
-            padding: 10px;
-            font-weight: bold;
-            color: var(--primary);
-            background: #f8f9fa;
-            border-radius: 5px;
-        }
-        
-        .calendar-day {
-            text-align: center;
-            padding: 12px 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-        
-        .calendar-day:hover {
-            background: #f0f7ff;
-            border-color: var(--primary);
-        }
-        
-        .calendar-day.today {
-            background: var(--primary);
-            color: white;
-            font-weight: bold;
-        }
-        
-        .calendar-day.selected {
-            background: var(--secondary);
-            color: white;
-            font-weight: bold;
-        }
-        
-        .calendar-day.other-month {
-            color: var(--gray);
-            opacity: 0.5;
-        }
-        
-        .calendar-day.has-meds {
-            position: relative;
-        }
-        
-        .calendar-day.has-meds::after {
-            content: "";
-            position: absolute;
-            bottom: 5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 6px;
-            height: 6px;
-            background: var(--warning);
-            border-radius: 50%;
-        }
-        
-        .calendar-day.has-meds.taken::after {
-            background: var(--secondary);
-        }
-        
-        .calendar-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid #eee;
-        }
-        
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-        }
-        
-        .legend-color {
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-        }
-        
-        .legend-color.today {
-            background: var(--primary);
-        }
-        
-        .legend-color.selected {
-            background: var(--secondary);
-        }
-        
-        .legend-color.has-meds {
-            background: var(--warning);
-        }
-        
-        .legend-color.taken {
-            background: var(--secondary);
-        }
-        
-        /* زر إظهار/إخفاء التقويم */
-        .calendar-toggle-btn {
-            margin-bottom: 15px;
-            width: 100%;
-            justify-content: center;
-        }
-        
-        .calendar-toggle-btn i {
-            transition: transform 0.3s ease;
-        }
-        
-        .calendar-toggle-btn.active i {
-            transform: rotate(180deg);
-        }
-        
         /* مؤشر التذكير القادم */
         .next-reminder {
             background: linear-gradient(135deg, var(--notification), #ff9800);
@@ -934,6 +857,28 @@
             font-weight: bold;
             box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
             animation: pulse 2s infinite;
+        }
+        
+        /* رسالة التحميل */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -970,55 +915,6 @@
                 </div>
             </div>
         </header>
-        
-        <!-- زر إظهار/إخفاء التقويم -->
-        <button class="btn calendar-toggle-btn" id="calendar-toggle">
-            <i class="fas fa-calendar-alt"></i> إظهار التقويم الشهري
-        </button>
-        
-        <!-- التقويم الشهري -->
-        <div class="calendar-container" id="calendar-container">
-            <div class="calendar-header">
-                <div class="calendar-nav">
-                    <button class="calendar-nav-btn" id="calendar-prev">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                    <button class="calendar-nav-btn" id="calendar-today">
-                        اليوم
-                    </button>
-                    <button class="calendar-nav-btn" id="calendar-next">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                </div>
-                <div class="calendar-title" id="calendar-month-year">ديسمبر 2023</div>
-                <button class="btn btn-success" id="calendar-close">
-                    <i class="fas fa-times"></i> إغلاق
-                </button>
-            </div>
-            
-            <div class="calendar-grid" id="calendar-grid">
-                <!-- سيتم ملء التقويم بالجافاسكريبت -->
-            </div>
-            
-            <div class="calendar-legend">
-                <div class="legend-item">
-                    <div class="legend-color today"></div>
-                    <span>اليوم</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color selected"></div>
-                    <span>محدد</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color has-meds"></div>
-                    <span>أدوية لم تؤخذ</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color taken"></div>
-                    <span>أدوية أخذت</span>
-                </div>
-            </div>
-        </div>
         
         <!-- مؤشر التذكير القادم -->
         <div class="next-reminder" id="next-reminder" style="display: none;">
@@ -1074,6 +970,57 @@
                         <button class="btn" id="test-notification" style="margin-top: 10px; width: 100%;">
                             <i class="fas fa-play"></i> اختبار الإشعار
                         </button>
+                    </div>
+                </div>
+                
+                <!-- قسم إشعارات مقدم الرعاية -->
+                <div class="caregiver-box">
+                    <h3><i class="fas fa-user-nurse"></i> إشعارات مقدم الرعاية</h3>
+                    <div class="caregiver-status">
+                        <div class="status-indicator">
+                            <div class="status-dot inactive" id="caregiver-status-dot"></div>
+                            <span id="caregiver-status-text">غير مفعل</span>
+                        </div>
+                        <button class="btn btn-caregiver" id="toggle-caregiver-notifications">
+                            <i class="fas fa-bell"></i> تفعيل الإشعارات
+                        </button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="caregiver-contact-type">نوع الاتصال</label>
+                        <select id="caregiver-contact-type">
+                            <option value="whatsapp">واتساب</option>
+                            <option value="email">بريد إلكتروني</option>
+                            <option value="sms">رسالة نصية</option>
+                            <option value="firebase">Firebase (تطبيق الوالد)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="caregiver-contact">جهة الاتصال (رقم هاتف / بريد إلكتروني)</label>
+                        <input type="text" id="caregiver-contact" placeholder="مثال: +201234567890 أو parent@example.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="caregiver-message-template">قالب الرسالة</label>
+                        <textarea id="caregiver-message-template" rows="3" placeholder="رسالة مخصصة للإشعارات...">
+تم أخذ دواء [MEDICATION] في وقت [TIME] بتاريخ [DATE]
+الحالة الصحية: [STATUS]
+التقدم اليومي: [PROGRESS]%
+                        </textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-success" id="save-caregiver-settings">
+                            <i class="fas fa-save"></i> حفظ الإعدادات
+                        </button>
+                        <button class="btn" id="test-caregiver-notification">
+                            <i class="fas fa-paper-plane"></i> اختبار الإشعار
+                        </button>
+                    </div>
+                    
+                    <div class="caregiver-notification-history" id="caregiver-notification-history">
+                        <!-- سجل الإشعارات المرسلة -->
                     </div>
                 </div>
                 
@@ -1562,28 +1509,22 @@
             today: new Date().toDateString(),
             lastSave: null,
             isFirebaseConnected: false,
-            calendarVisible: false,
             notificationsEnabled: true,
+            caregiverNotifications: {
+                enabled: false,
+                contactType: "whatsapp",
+                contactInfo: "",
+                messageTemplate: "تم أخذ دواء [MEDICATION] في وقت [TIME] بتاريخ [DATE]\nالحالة الصحية: [STATUS]\nالتقدم اليومي: [PROGRESS]%",
+                notificationsHistory: []
+            },
             notificationSettings: {
-                reminderBefore: 10, // دقائق قبل الموعد
-                reminderRepeat: 15, // دقائق بين التكرار
+                reminderBefore: 10,
+                reminderRepeat: 15,
                 reminderSound: "default",
                 permissionGranted: false
             },
             scheduledReminders: []
         };
-
-        // أوقات الأدوية
-        const medicationTimes = [
-            { time: "morning-fasting", hour: 7, minute: 0, name: "الصباح على الريق" },
-            { time: "after-breakfast", hour: 9, minute: 0, name: "بعد الفطار" },
-            { time: "before-lunch", hour: 13, minute: 0, name: "قبل الغداء" },
-            { time: "after-lunch", hour: 15, minute: 0, name: "بعد الغداء" },
-            { time: "afternoon", hour: 17, minute: 0, name: "العصر" },
-            { time: "6pm", hour: 18, minute: 0, name: "الساعة 6 مساءً" },
-            { time: "after-dinner", hour: 20, minute: 0, name: "بعد العشاء" },
-            { time: "before-bed", hour: 22, minute: 0, name: "قبل النوم" }
-        ];
 
         // جميع الأدوية في النظام
         const allMedications = [
@@ -1611,9 +1552,17 @@
             { id: 'med-acetyl-night', name: 'Acetyl Cysteine', time: 'before-bed', critical: false }
         ];
 
-        // متغيرات التقويم
-        let currentCalendarDate = new Date();
-        let selectedCalendarDate = new Date();
+        // أوقات الأدوية
+        const medicationTimes = [
+            { time: "morning-fasting", hour: 7, minute: 0, name: "الصباح على الريق" },
+            { time: "after-breakfast", hour: 9, minute: 0, name: "بعد الفطار" },
+            { time: "before-lunch", hour: 13, minute: 0, name: "قبل الغداء" },
+            { time: "after-lunch", hour: 15, minute: 0, name: "بعد الغداء" },
+            { time: "afternoon", hour: 17, minute: 0, name: "العصر" },
+            { time: "6pm", hour: 18, minute: 0, name: "الساعة 6 مساءً" },
+            { time: "after-dinner", hour: 20, minute: 0, name: "بعد العشاء" },
+            { time: "before-bed", hour: 22, minute: 0, name: "قبل النوم" }
+        ];
 
         // متغيرات Firebase
         let firebaseApp;
@@ -1623,7 +1572,6 @@
 
         // متغيرات الإشعارات
         let notificationInterval = null;
-        let nextReminder = null;
 
         // تهيئة التطبيق
         document.addEventListener('DOMContentLoaded', function() {
@@ -1642,9 +1590,6 @@
             // إضافة أحداث للأزرار
             initButtons();
             
-            // تهيئة التقويم
-            initCalendar();
-            
             // تحديث التقدم
             updateProgress();
             
@@ -1660,525 +1605,18 @@
             // التحقق من إذن الإشعارات
             checkNotificationPermission();
             
+            // تحديث واجهة إشعارات مقدم الرعاية
+            updateCaregiverUI();
+            
             // بدء نظام التذكيرات
             startReminderSystem();
         });
-
-        // تهيئة نظام الإشعارات
-        function initNotifications() {
-            // تحديث إعدادات الإشعارات
-            updateNotificationSettings();
-            
-            // تحديث قائمة التذكيرات اليوم
-            updateTodayNotifications();
-            
-            // تحديث مؤشر التذكير القادم
-            updateNextReminder();
-        }
-
-        // بدء نظام التذكيرات
-        function startReminderSystem() {
-            // إيقاف أي فاصل زمني سابق
-            if (notificationInterval) {
-                clearInterval(notificationInterval);
-            }
-            
-            // فحص التذكيرات كل دقيقة
-            notificationInterval = setInterval(() => {
-                checkReminders();
-                updateUpcomingTimeSlots();
-            }, 60000); // كل دقيقة
-            
-            // فحص التذكيرات فوراً
-            checkReminders();
-            updateUpcomingTimeSlots();
-        }
-
-        // تحديث إعدادات الإشعارات
-        function updateNotificationSettings() {
-            // تحميل الإعدادات المحفوظة
-            const savedSettings = localStorage.getItem('notificationSettings');
-            if (savedSettings) {
-                appData.notificationSettings = JSON.parse(savedSettings);
-            }
-            
-            // تحديث واجهة المستخدم
-            document.getElementById('enable-notifications').checked = appData.notificationsEnabled;
-            document.getElementById('reminder-before').value = appData.notificationSettings.reminderBefore;
-            document.getElementById('reminder-repeat').value = appData.notificationSettings.reminderRepeat;
-            document.getElementById('reminder-sound').value = appData.notificationSettings.reminderSound;
-        }
-
-        // التحقق من التذكيرات
-        function checkReminders() {
-            if (!appData.notificationsEnabled) return;
-            
-            const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
-            
-            // البحث عن الأدوية القادمة
-            medicationTimes.forEach(timeSlot => {
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
-                const hasUntakenMeds = medsInSlot.some(med => {
-                    const medKey = `${med.name}-${med.time}`;
-                    return !appData.medications[medKey];
-                });
-                
-                if (!hasUntakenMeds) return;
-                
-                // حساب وقت التذكير
-                const reminderTime = new Date();
-                reminderTime.setHours(timeSlot.hour);
-                reminderTime.setMinutes(timeSlot.minute - appData.notificationSettings.reminderBefore);
-                reminderTime.setSeconds(0);
-                
-                // إذا كان وقت التذكير قريب (في حدود دقيقة)
-                const timeDiff = Math.abs(reminderTime - now);
-                if (timeDiff < 60000) { // أقل من دقيقة
-                    sendReminderNotification(timeSlot, medsInSlot);
-                }
-            });
-        }
-
-        // إرسال إشعار تذكير
-        function sendReminderNotification(timeSlot, medications) {
-            // قائمة الأدوية التي لم تؤخذ
-            const untakenMeds = medications.filter(med => {
-                const medKey = `${med.name}-${timeSlot.time}`;
-                return !appData.medications[medKey];
-            });
-            
-            if (untakenMeds.length === 0) return;
-            
-            // إنشاء رسالة الإشعار
-            const medNames = untakenMeds.map(med => med.name).join(', ');
-            const title = `⏰ وقت الأدوية - ${timeSlot.name}`;
-            const body = `يجب أخذ: ${medNames}`;
-            
-            // إرسال إشعار Noty
-            showNotyNotification(title, body, 'warning');
-            
-            // محاولة إرسال إشعار المتصفح
-            sendBrowserNotification(title, body);
-            
-            // حفظ في السجل
-            const historyEntry = {
-                type: 'reminder',
-                time: new Date().toLocaleTimeString('ar-EG'),
-                message: `تذكير: ${timeSlot.name} - ${medNames}`,
-                timestamp: new Date().toISOString()
-            };
-            
-            appData.history.unshift(historyEntry);
-            if (appData.history.length > 20) {
-                appData.history = appData.history.slice(0, 20);
-            }
-            
-            updateHistoryList();
-            autoSaveData();
-        }
-
-        // إظهار إشعار Noty
-        function showNotyNotification(title, message, type = 'success') {
-            new Noty({
-                type: type,
-                layout: 'bottomRight',
-                theme: 'nest',
-                text: `<strong>${title}</strong><br>${message}`,
-                timeout: 10000,
-                progressBar: true,
-                closeWith: ['click', 'button'],
-                animation: {
-                    open: 'noty_effects_open',
-                    close: 'noty_effects_close'
-                },
-                sounds: {
-                    sources: [],
-                    volume: 0,
-                    conditions: []
-                }
-            }).show();
-        }
-
-        // إرسال إشعار المتصفح
-        function sendBrowserNotification(title, body) {
-            // التحقق من إذن الإشعارات
-            if (!("Notification" in window)) {
-                console.log("هذا المتصفح لا يدعم إشعارات سطح المكتب");
-                return;
-            }
-            
-            if (Notification.permission === "granted") {
-                // إرسال الإشعار
-                const notification = new Notification(title, {
-                    body: body,
-                    icon: '/icon.png', // يمكن تغييرها
-                    badge: '/badge.png',
-                    tag: 'medication-reminder',
-                    renotify: true,
-                    requireInteraction: true,
-                    vibrate: [200, 100, 200]
-                });
-                
-                // حدث النقر على الإشعار
-                notification.onclick = function() {
-                    window.focus();
-                    notification.close();
-                };
-            } else if (Notification.permission !== "denied") {
-                // طلب الإذن
-                Notification.requestPermission().then(permission => {
-                    if (permission === "granted") {
-                        appData.notificationSettings.permissionGranted = true;
-                        autoSaveData();
-                    }
-                });
-            }
-        }
-
-        // التحقق من إذن الإشعارات
-        function checkNotificationPermission() {
-            if ("Notification" in window) {
-                if (Notification.permission === "granted") {
-                    appData.notificationSettings.permissionGranted = true;
-                    document.getElementById('request-permission').style.display = 'none';
-                } else {
-                    document.getElementById('request-permission').style.display = 'block';
-                }
-            }
-        }
-
-        // تحديث التذكيرات اليوم
-        function updateTodayNotifications() {
-            const container = document.getElementById('today-notifications');
-            const now = new Date();
-            const currentHour = now.getHours();
-            
-            // تصفية الأوقات القادمة اليوم
-            const upcomingTimes = medicationTimes.filter(time => time.hour > currentHour);
-            
-            if (upcomingTimes.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-history">
-                        <i class="fas fa-bell-slash"></i>
-                        <p>لا توجد تذكيرات قادمة اليوم</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            // إنشاء قائمة التذكيرات
-            let html = '';
-            upcomingTimes.forEach(timeSlot => {
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
-                const untakenMeds = medsInSlot.filter(med => {
-                    const medKey = `${med.name}-${timeSlot.time}`;
-                    return !appData.medications[medKey];
-                });
-                
-                if (untakenMeds.length === 0) return;
-                
-                const timeString = `${timeSlot.hour}:${timeSlot.minute.toString().padStart(2, '0')}`;
-                const medNames = untakenMeds.map(med => med.name).join(', ');
-                
-                html += `
-                    <div class="notification-item">
-                        <div>
-                            <strong>${timeSlot.name}</strong><br>
-                            <small>${timeString} - ${medNames}</small>
-                        </div>
-                        <span class="notification-time">${timeString}</span>
-                    </div>
-                `;
-            });
-            
-            container.innerHTML = html || `
-                <div class="empty-history">
-                    <i class="fas fa-check-circle"></i>
-                    <p>جميع أدوية اليوم أخذت</p>
-                </div>
-            `;
-        }
-
-        // تحديث مؤشر التذكير القادم
-        function updateNextReminder() {
-            const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
-            
-            // البحث عن أقرب تذكير
-            let nextReminder = null;
-            let nextReminderTime = null;
-            
-            medicationTimes.forEach(timeSlot => {
-                if (timeSlot.hour < currentHour || (timeSlot.hour === currentHour && timeSlot.minute <= currentMinute)) {
-                    return; // تخطي الأوقات الماضية
-                }
-                
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
-                const hasUntakenMeds = medsInSlot.some(med => {
-                    const medKey = `${med.name}-${timeSlot.time}`;
-                    return !appData.medications[medKey];
-                });
-                
-                if (!hasUntakenMeds) return;
-                
-                const reminderTime = new Date();
-                reminderTime.setHours(timeSlot.hour);
-                reminderTime.setMinutes(timeSlot.minute - appData.notificationSettings.reminderBefore);
-                reminderTime.setSeconds(0);
-                
-                if (!nextReminderTime || reminderTime < nextReminderTime) {
-                    nextReminderTime = reminderTime;
-                    nextReminder = {
-                        timeSlot: timeSlot,
-                        medications: medsInSlot,
-                        time: reminderTime
-                    };
-                }
-            });
-            
-            // تحديث الواجهة
-            const reminderElement = document.getElementById('next-reminder');
-            if (nextReminder) {
-                const timeString = nextReminder.time.toLocaleTimeString('ar-EG', { 
-                    hour: '2-digit', 
-                    minute: '2-digit' 
-                });
-                const medNames = nextReminder.medications.map(med => med.name).join(', ');
-                
-                document.getElementById('next-reminder-time').textContent = timeString;
-                document.getElementById('next-reminder-med').textContent = medNames;
-                reminderElement.style.display = 'block';
-            } else {
-                reminderElement.style.display = 'none';
-            }
-        }
-
-        // تحديث الأوقات القادمة (التأثير المرئي)
-        function updateUpcomingTimeSlots() {
-            const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
-            
-            // إزالة كلاس "upcoming" من جميع الأوقات
-            document.querySelectorAll('.time-slot').forEach(slot => {
-                slot.classList.remove('upcoming');
-            });
-            
-            // البحث عن الأوقات القادمة في الساعة القادمة
-            medicationTimes.forEach(timeSlot => {
-                const timeDiff = (timeSlot.hour * 60 + timeSlot.minute) - (currentHour * 60 + currentMinute);
-                
-                if (timeDiff > 0 && timeDiff <= 60) { // في الساعة القادمة
-                    const slotElement = document.querySelector(`.time-slot[data-time="${timeSlot.time}"]`);
-                    if (slotElement) {
-                        slotElement.classList.add('upcoming');
-                    }
-                }
-            });
-        }
-
-        // تحديث جميع التذكيرات
-        function updateReminders() {
-            updateTodayNotifications();
-            updateNextReminder();
-            updateUpcomingTimeSlots();
-        }
-
-        // تهيئة التقويم
-        function initCalendar() {
-            renderCalendar();
-            
-            // حدث زر إظهار/إخفاء التقويم
-            document.getElementById('calendar-toggle').addEventListener('click', function() {
-                toggleCalendar();
-            });
-            
-            // حدث زر إغلاق التقويم
-            document.getElementById('calendar-close').addEventListener('click', function() {
-                hideCalendar();
-            });
-            
-            // أحداث التنقل في التقويم
-            document.getElementById('calendar-prev').addEventListener('click', function() {
-                currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
-                renderCalendar();
-            });
-            
-            document.getElementById('calendar-next').addEventListener('click', function() {
-                currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
-                renderCalendar();
-            });
-            
-            document.getElementById('calendar-today').addEventListener('click', function() {
-                currentCalendarDate = new Date();
-                selectedCalendarDate = new Date();
-                renderCalendar();
-            });
-        }
-
-        // إظهار/إخفاء التقويم
-        function toggleCalendar() {
-            const calendarContainer = document.getElementById('calendar-container');
-            const toggleButton = document.getElementById('calendar-toggle');
-            
-            appData.calendarVisible = !appData.calendarVisible;
-            
-            if (appData.calendarVisible) {
-                calendarContainer.classList.add('show');
-                toggleButton.innerHTML = '<i class="fas fa-calendar-alt"></i> إخفاء التقويم الشهري';
-                toggleButton.classList.add('active');
-            } else {
-                calendarContainer.classList.remove('show');
-                toggleButton.innerHTML = '<i class="fas fa-calendar-alt"></i> إظهار التقويم الشهري';
-                toggleButton.classList.remove('active');
-            }
-        }
-
-        // إخفاء التقويم
-        function hideCalendar() {
-            const calendarContainer = document.getElementById('calendar-container');
-            const toggleButton = document.getElementById('calendar-toggle');
-            
-            appData.calendarVisible = false;
-            calendarContainer.classList.remove('show');
-            toggleButton.innerHTML = '<i class="fas fa-calendar-alt"></i> إظهار التقويم الشهري';
-            toggleButton.classList.remove('active');
-        }
-
-        // عرض التقويم
-        function renderCalendar() {
-            const calendarGrid = document.getElementById('calendar-grid');
-            const monthYearElement = document.getElementById('calendar-month-year');
-            
-            // تهيئة التقويم
-            calendarGrid.innerHTML = '';
-            
-            // عرض أسماء الأيام
-            const daysOfWeek = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
-            daysOfWeek.forEach(day => {
-                const dayElement = document.createElement('div');
-                dayElement.className = 'calendar-day-header';
-                dayElement.textContent = day;
-                calendarGrid.appendChild(dayElement);
-            });
-            
-            // تحديد أول وآخر يوم من الشهر
-            const year = currentCalendarDate.getFullYear();
-            const month = currentCalendarDate.getMonth();
-            
-            const firstDayOfMonth = new Date(year, month, 1);
-            const lastDayOfMonth = new Date(year, month + 1, 0);
-            
-            // حساب اليوم الذي يبدأ فيه الشهر
-            let startDay = firstDayOfMonth.getDay();
-            startDay = startDay === 0 ? 6 : startDay - 1;
-            
-            // عرض الأيام الفارغة قبل بداية الشهر
-            const prevMonthLastDay = new Date(year, month, 0).getDate();
-            for (let i = startDay - 1; i >= 0; i--) {
-                const dayElement = document.createElement('div');
-                dayElement.className = 'calendar-day other-month';
-                dayElement.textContent = prevMonthLastDay - i;
-                calendarGrid.appendChild(dayElement);
-            }
-            
-            // عرض أيام الشهر الحالي
-            const today = new Date();
-            const isToday = (day) => {
-                return day === today.getDate() && 
-                       month === today.getMonth() && 
-                       year === today.getFullYear();
-            };
-            
-            const isSelected = (day) => {
-                return day === selectedCalendarDate.getDate() && 
-                       month === selectedCalendarDate.getMonth() && 
-                       year === selectedCalendarDate.getFullYear();
-            };
-            
-            for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
-                const dayElement = document.createElement('div');
-                dayElement.className = 'calendar-day';
-                dayElement.textContent = day;
-                
-                if (isToday(day)) {
-                    dayElement.classList.add('today');
-                }
-                
-                if (isSelected(day)) {
-                    dayElement.classList.add('selected');
-                }
-                
-                const dateKey = `${year}-${month + 1}-${day}`;
-                if (hasMedicationsForDate(dateKey)) {
-                    dayElement.classList.add('has-meds');
-                }
-                
-                dayElement.addEventListener('click', function() {
-                    selectedCalendarDate = new Date(year, month, day);
-                    renderCalendar();
-                    showDayDetails(selectedCalendarDate);
-                });
-                
-                calendarGrid.appendChild(dayElement);
-            }
-            
-            // عرض الأيام الفارغة بعد نهاية الشهر
-            const totalCells = 42;
-            const daysSoFar = startDay + lastDayOfMonth.getDate();
-            const remainingCells = totalCells - daysSoFar;
-            
-            for (let i = 1; i <= remainingCells; i++) {
-                const dayElement = document.createElement('div');
-                dayElement.className = 'calendar-day other-month';
-                dayElement.textContent = i;
-                calendarGrid.appendChild(dayElement);
-            }
-            
-            // تحديث عنوان الشهر والسنة
-            const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-                              'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-            monthYearElement.textContent = `${monthNames[month]} ${year}`;
-        }
-
-        // التحقق إذا كان للتاريخ بيانات أدوية
-        function hasMedicationsForDate(dateKey) {
-            const day = parseInt(dateKey.split('-')[2]);
-            return day % 3 === 0 || day % 5 === 0;
-        }
-
-        // عرض تفاصيل يوم محدد
-        function showDayDetails(date) {
-            const formattedDate = date.toLocaleDateString('ar-EG', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            
-            showNotyNotification(
-                `تفاصيل يوم: ${formattedDate}`,
-                'سيتم تطوير هذه النافذة لعرض:\n- الأدوية المأخوذة في هذا اليوم\n- نسبة الإنجاز\n- الملاحظات',
-                'info'
-            );
-        }
 
         // تهيئة Firebase
         function initializeFirebase() {
             try {
                 firebaseApp = firebase.initializeApp(firebaseConfig);
                 db = firebase.firestore();
-                
-                // محاولة تهيئة الرسائل (قد لا تعمل على كل المتصفحات)
-                try {
-                    messaging = firebase.messaging();
-                    initFirebaseMessaging();
-                } catch (error) {
-                    console.log("Firebase Messaging غير مدعوم في هذا المتصفح");
-                }
                 
                 // اختبار الاتصال
                 db.collection("test").doc("test").get()
@@ -2197,33 +1635,6 @@
                 console.error("❌ خطأ في تهيئة Firebase:", error);
                 updateFirebaseStatus(false);
             }
-        }
-
-        // تهيئة Firebase Messaging للإشعارات السحابية
-        function initFirebaseMessaging() {
-            // طلب الإذن للإشعارات
-            messaging.requestPermission()
-                .then(() => {
-                    console.log("✅ تم منح إذن الإشعارات");
-                    return messaging.getToken();
-                })
-                .then((token) => {
-                    console.log("🔑 Token:", token);
-                    // يمكن حفظ التوكن لإرسال إشعارات سحابية
-                })
-                .catch((error) => {
-                    console.log("❌ لم يتم منح إذن الإشعارات:", error);
-                });
-            
-            // استقبال الإشعارات عند فتح التطبيق
-            messaging.onMessage((payload) => {
-                console.log("📩 تم استقبال إشعار:", payload);
-                showNotyNotification(
-                    payload.notification.title,
-                    payload.notification.body,
-                    'info'
-                );
-            });
         }
 
         // تحديث حالة Firebase في الواجهة
@@ -2299,120 +1710,43 @@
             }
         }
 
-        // تحميل البيانات من Firebase
-        async function loadFromFirebase() {
-            if (!db || !appData.isFirebaseConnected) {
-                console.log("⚠️ Firebase غير متصل، تحميل محلي فقط");
-                return null;
-            }
-            
-            try {
-                const doc = await db.collection("patients").doc(appData.patientId).get();
-                
-                if (doc.exists) {
-                    const data = doc.data();
-                    console.log("✅ تم تحميل البيانات من Firebase:", data);
-                    return data;
-                } else {
-                    console.log("ℹ️ لا توجد بيانات على Firebase، سيتم إنشاء جديدة");
-                    return null;
-                }
-            } catch (error) {
-                console.error("❌ خطأ في تحميل البيانات من Firebase:", error);
-                return null;
-            }
-        }
-
-        // تحديث واجهة المستخدم مع بيانات Firebase
-        function updateUIWithFirebaseData(data) {
-            if (!data) return;
-            
-            if (data.patientName && data.patientName !== appData.patientName) {
-                document.getElementById('patient-name-input').value = data.patientName;
-                document.getElementById('patient-name').textContent = data.patientName;
-                appData.patientName = data.patientName;
-            }
-            
-            if (data.caregiverName && data.caregiverName !== appData.caregiverName) {
-                document.getElementById('caregiver-name').value = data.caregiverName;
-                appData.caregiverName = data.caregiverName;
-            }
-            
-            // تحديث إعدادات الإشعارات
-            if (data.notificationSettings) {
-                appData.notificationSettings = data.notificationSettings;
-                updateNotificationSettings();
-            }
-            
-            if (data.medications) {
-                Object.keys(data.medications).forEach(medKey => {
-                    if (JSON.stringify(appData.medications[medKey]) !== JSON.stringify(data.medications[medKey])) {
-                        appData.medications[medKey] = data.medications[medKey];
-                    }
-                });
-                
-                allMedications.forEach(med => {
-                    const checkbox = document.getElementById(med.id);
-                    if (checkbox) {
-                        const medKey = `${med.name}-${med.time}`;
-                        const shouldBeChecked = data.medications[medKey] ? true : false;
-                        
-                        if (checkbox.checked !== shouldBeChecked) {
-                            checkbox.checked = shouldBeChecked;
-                            updateMedicationUI(checkbox, false);
-                        }
-                    }
-                });
-                
-                updateProgress();
-            }
-            
-            if (data.history && JSON.stringify(data.history) !== JSON.stringify(appData.history)) {
-                appData.history = data.history;
-                updateHistoryList();
-            }
-            
-            // تحديث التذكيرات
-            updateReminders();
-        }
-
         // تحميل البيانات المحفوظة
         async function loadSavedData() {
-            const firebaseData = await loadFromFirebase();
-            
-            if (firebaseData) {
-                Object.assign(appData, firebaseData);
-                updateUIWithFirebaseData(firebaseData);
-            } else {
-                const savedData = localStorage.getItem('medicationTrackerData');
-                if (savedData) {
-                    try {
-                        const parsedData = JSON.parse(savedData);
+            const savedData = localStorage.getItem('medicationTrackerData');
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    
+                    if (parsedData.today === appData.today) {
+                        Object.assign(appData, parsedData);
                         
-                        if (parsedData.today === appData.today) {
-                            Object.assign(appData, parsedData);
-                            
-                            document.getElementById('patient-name-input').value = appData.patientName;
-                            document.getElementById('patient-name').textContent = appData.patientName;
-                            document.getElementById('caregiver-name').value = appData.caregiverName;
-                            document.getElementById('patient-id-input').value = appData.patientId || "patient_001";
-                            
-                            allMedications.forEach(med => {
-                                const checkbox = document.getElementById(med.id);
-                                if (checkbox) {
-                                    const medKey = `${med.name}-${med.time}`;
-                                    if (appData.medications[medKey]) {
-                                        checkbox.checked = true;
-                                        updateMedicationUI(checkbox, false);
-                                    }
-                                }
-                            });
-                            
-                            console.log('✅ تم تحميل البيانات المحفوظة بنجاح');
+                        document.getElementById('patient-name-input').value = appData.patientName;
+                        document.getElementById('patient-name').textContent = appData.patientName;
+                        document.getElementById('caregiver-name').value = appData.caregiverName;
+                        document.getElementById('patient-id-input').value = appData.patientId || "patient_001";
+                        
+                        // تحميل إعدادات مقدم الرعاية
+                        if (appData.caregiverNotifications) {
+                            document.getElementById('caregiver-contact-type').value = appData.caregiverNotifications.contactType || "whatsapp";
+                            document.getElementById('caregiver-contact').value = appData.caregiverNotifications.contactInfo || "";
+                            document.getElementById('caregiver-message-template').value = appData.caregiverNotifications.messageTemplate || "تم أخذ دواء [MEDICATION] في وقت [TIME] بتاريخ [DATE]\nالحالة الصحية: [STATUS]\nالتقدم اليومي: [PROGRESS]%";
                         }
-                    } catch (error) {
-                        console.error('❌ خطأ في تحميل البيانات المحفوظة:', error);
+                        
+                        allMedications.forEach(med => {
+                            const checkbox = document.getElementById(med.id);
+                            if (checkbox) {
+                                const medKey = `${med.name}-${med.time}`;
+                                if (appData.medications[medKey]) {
+                                    checkbox.checked = true;
+                                    updateMedicationUI(checkbox, false);
+                                }
+                            }
+                        });
+                        
+                        console.log('✅ تم تحميل البيانات المحفوظة بنجاح');
                     }
+                } catch (error) {
+                    console.error('❌ خطأ في تحميل البيانات المحفوظة:', error);
                 }
             }
             
@@ -2421,8 +1755,27 @@
                 document.getElementById('share-link-container').classList.add('active');
             }
             
-            // تهيئة نظام الإشعارات
-            initNotifications();
+            // تحديث إعدادات الإشعارات
+            updateNotificationSettings();
+            
+            // تحديث واجهة مقدم الرعاية
+            updateCaregiverUI();
+            
+            // تحديث سجل إشعارات مقدم الرعاية
+            updateCaregiverNotificationHistory();
+        }
+
+        // تحديث إعدادات الإشعارات
+        function updateNotificationSettings() {
+            const savedSettings = localStorage.getItem('notificationSettings');
+            if (savedSettings) {
+                appData.notificationSettings = JSON.parse(savedSettings);
+            }
+            
+            document.getElementById('enable-notifications').checked = appData.notificationsEnabled;
+            document.getElementById('reminder-before').value = appData.notificationSettings.reminderBefore;
+            document.getElementById('reminder-repeat').value = appData.notificationSettings.reminderRepeat;
+            document.getElementById('reminder-sound').value = appData.notificationSettings.reminderSound;
         }
 
         // الحفظ التلقائي للبيانات
@@ -2437,12 +1790,6 @@
                 showSaveIndicator();
                 updateLastSaveTime();
             }
-        }
-
-        // حفظ البيانات يدويًا
-        async function manualSaveData() {
-            await autoSaveData();
-            showNotyNotification('تم الحفظ', 'تم حفظ البيانات بنجاح!', 'success');
         }
 
         // إظهار مؤشر الحفظ
@@ -2462,6 +1809,13 @@
             indicator.classList.add('show');
         }
 
+        // تحديث تاريخ اليوم
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('ar-EG', options);
+        }
+
         // تحديث وقت الحفظ الأخير
         function updateLastSaveTime() {
             const lastSaveElement = document.getElementById('last-save-time');
@@ -2475,13 +1829,6 @@
             }
         }
 
-        // تحديث تاريخ اليوم
-        function updateCurrentDate() {
-            const now = new Date();
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('current-date').textContent = now.toLocaleDateString('ar-EG', options);
-        }
-
         // إضافة أحداث لمربعات الاختيار
         function initCheckboxes() {
             allMedications.forEach(med => {
@@ -2491,7 +1838,10 @@
                         updateMedicationUI(this, true);
                         updateProgress();
                         updateHistory(this);
-                        updateReminders(); // تحديث التذكيرات بعد تغيير حالة الدواء
+                        updateReminders();
+                        
+                        // إرسال إشعار لمقدم الرعاية
+                        sendCaregiverNotification(this);
                     });
                     
                     const checkmark = checkbox.nextElementSibling;
@@ -2602,8 +1952,537 @@
             });
         }
 
+        // تحديث واجهة مقدم الرعاية
+        function updateCaregiverUI() {
+            const statusDot = document.getElementById('caregiver-status-dot');
+            const statusText = document.getElementById('caregiver-status-text');
+            const toggleButton = document.getElementById('toggle-caregiver-notifications');
+            
+            if (appData.caregiverNotifications.enabled && appData.caregiverNotifications.contactInfo) {
+                statusDot.className = 'status-dot active';
+                statusText.textContent = 'مفعل';
+                toggleButton.innerHTML = '<i class="fas fa-bell-slash"></i> إيقاف الإشعارات';
+                toggleButton.classList.add('btn-warning');
+                toggleButton.classList.remove('btn-caregiver');
+            } else {
+                statusDot.className = 'status-dot inactive';
+                statusText.textContent = 'غير مفعل';
+                toggleButton.innerHTML = '<i class="fas fa-bell"></i> تفعيل الإشعارات';
+                toggleButton.classList.add('btn-caregiver');
+                toggleButton.classList.remove('btn-warning');
+            }
+        }
+
+        // تحديث سجل إشعارات مقدم الرعاية
+        function updateCaregiverNotificationHistory() {
+            const historyContainer = document.getElementById('caregiver-notification-history');
+            
+            if (!appData.caregiverNotifications.notificationsHistory || 
+                appData.caregiverNotifications.notificationsHistory.length === 0) {
+                historyContainer.innerHTML = `
+                    <div class="empty-history">
+                        <i class="fas fa-history"></i>
+                        <p>لا توجد إشعارات مرسلة</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const recentHistory = appData.caregiverNotifications.notificationsHistory.slice(0, 5);
+            let html = '';
+            
+            recentHistory.forEach(entry => {
+                const time = new Date(entry.timestamp).toLocaleTimeString('ar-EG', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                const statusClass = entry.status === 'success' ? 'success' : 
+                                   entry.status === 'error' ? 'error' : 'pending';
+                
+                html += `
+                    <div class="notification-entry ${statusClass}">
+                        <div><strong>${time}</strong> - ${entry.medication}</div>
+                        <small>${entry.message || ''}</small>
+                    </div>
+                `;
+            });
+            
+            historyContainer.innerHTML = html;
+        }
+
+        // إرسال إشعار لمقدم الرعاية
+        async function sendCaregiverNotification(checkbox) {
+            if (!appData.caregiverNotifications.enabled || 
+                !appData.caregiverNotifications.contactInfo || 
+                !checkbox.checked) {
+                return;
+            }
+            
+            const medName = checkbox.getAttribute('data-med');
+            const timeSlot = checkbox.getAttribute('data-time');
+            const timeSlotName = getTimeSlotName(timeSlot);
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('ar-EG');
+            
+            // حساب التقدم
+            const totalMeds = allMedications.length;
+            const takenMeds = Object.keys(appData.medications).length;
+            const progressPercent = Math.round((takenMeds / totalMeds) * 100);
+            
+            // الحصول على حالة المريض
+            const patientStatus = getPatientStatus();
+            
+            // إنشاء الرسالة
+            let message = appData.caregiverNotifications.messageTemplate
+                .replace(/\[MEDICATION\]/g, medName)
+                .replace(/\[TIME\]/g, `${timeSlotName} (${timeString})`)
+                .replace(/\[DATE\]/g, dateString)
+                .replace(/\[STATUS\]/g, patientStatus)
+                .replace(/\[PROGRESS\]/g, progressPercent);
+            
+            // إضافة معلومات إضافية
+            message += `\n\nمعلومات إضافية:
+• المريض: ${appData.patientName}
+• إجمالي الأدوية اليوم: ${totalMeds}
+• الأدوية المأخوذة: ${takenMeds}
+• الأدوية المتبقية: ${totalMeds - takenMeds}`;
+            
+            // تسجيل محاولة الإرسال
+            const notificationEntry = {
+                medication: medName,
+                timestamp: now.toISOString(),
+                status: 'pending',
+                message: `جارٍ إرسال إشعار حول ${medName}`,
+                contactType: appData.caregiverNotifications.contactType,
+                contactInfo: appData.caregiverNotifications.contactInfo
+            };
+            
+            appData.caregiverNotifications.notificationsHistory.unshift(notificationEntry);
+            if (appData.caregiverNotifications.notificationsHistory.length > 10) {
+                appData.caregiverNotifications.notificationsHistory = 
+                    appData.caregiverNotifications.notificationsHistory.slice(0, 10);
+            }
+            
+            updateCaregiverNotificationHistory();
+            
+            try {
+                // إرسال الإشعار حسب نوع الاتصال
+                const contactType = appData.caregiverNotifications.contactType;
+                const contactInfo = appData.caregiverNotifications.contactInfo;
+                
+                switch(contactType) {
+                    case 'whatsapp':
+                        await sendWhatsAppNotification(contactInfo, message);
+                        break;
+                    case 'email':
+                        await sendEmailNotification(contactInfo, `إشعار دواء - ${appData.patientName}`, message);
+                        break;
+                    case 'sms':
+                        await sendSMSNotification(contactInfo, message);
+                        break;
+                    case 'firebase':
+                        await sendFirebaseNotification(contactInfo, medName, message);
+                        break;
+                    default:
+                        throw new Error(`نوع الاتصال غير معروف: ${contactType}`);
+                }
+                
+                // تحديث حالة الإشعار
+                notificationEntry.status = 'success';
+                notificationEntry.message = `تم إرسال إشعار حول ${medName} إلى مقدم الرعاية`;
+                
+                showNotyNotification(
+                    'تم إرسال الإشعار',
+                    `تم إرسال إشعار لمقدم الرعاية حول ${medName}`,
+                    'success'
+                );
+                
+            } catch (error) {
+                console.error('❌ خطأ في إرسال الإشعار:', error);
+                
+                notificationEntry.status = 'error';
+                notificationEntry.message = `فشل إرسال الإشعار: ${error.message}`;
+                
+                showNotyNotification(
+                    'فشل إرسال الإشعار',
+                    'تعذر إرسال الإشعار لمقدم الرعاية',
+                    'error'
+                );
+            }
+            
+            updateCaregiverNotificationHistory();
+            autoSaveData();
+        }
+
+        // الحصول على اسم وقت الدواء
+        function getTimeSlotName(timeKey) {
+            const timeSlot = medicationTimes.find(t => t.time === timeKey);
+            return timeSlot ? timeSlot.name : timeKey;
+        }
+
+        // الحصول على حالة المريض
+        function getPatientStatus() {
+            const takenMeds = Object.keys(appData.medications).length;
+            const totalMeds = allMedications.length;
+            const percentage = Math.round((takenMeds / totalMeds) * 100);
+            
+            if (percentage === 0) return 'لم يبدأ اليوم بعد';
+            if (percentage < 30) return 'في بداية اليوم';
+            if (percentage < 70) return 'متوسط الإنجاز';
+            if (percentage < 100) return 'قرب الانتهاء';
+            return 'أكمل جميع أدويته اليوم';
+        }
+
+        // إرسال إشعار واتساب
+        async function sendWhatsAppNotification(phoneNumber, message) {
+            // تنظيف رقم الهاتف
+            const cleanPhone = phoneNumber.replace(/\D/g, '');
+            
+            // إنشاء رابط واتساب
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
+            
+            // فتح نافذة جديدة لواتساب
+            window.open(whatsappUrl, '_blank');
+            
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    console.log(`✅ إشعار واتساب تم إرساله إلى: ${cleanPhone}`);
+                    resolve();
+                }, 1000);
+            });
+        }
+
+        // إرسال بريد إلكتروني
+        async function sendEmailNotification(email, subject, body) {
+            const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // فتح عميل البريد الإلكتروني
+            window.location.href = mailtoLink;
+            
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    console.log(`✅ إشعار بريد إلكتروني تم إرساله إلى: ${email}`);
+                    resolve();
+                }, 1000);
+            });
+        }
+
+        // إرسال رسالة نصية
+        async function sendSMSNotification(phoneNumber, message) {
+            // تنظيف رقم الهاتف
+            const cleanPhone = phoneNumber.replace(/\D/g, '');
+            
+            // إنشاء رابط الرسالة النصية
+            const smsUrl = `sms:${cleanPhone}?body=${encodeURIComponent(message)}`;
+            
+            // فتح تطبيق الرسائل
+            window.location.href = smsUrl;
+            
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    console.log(`✅ إشعار رسالة نصية تم إرساله إلى: ${cleanPhone}`);
+                    resolve();
+                }, 1000);
+            });
+        }
+
+        // إرسال إشعار Firebase
+        async function sendFirebaseNotification(patientId, medication, message) {
+            if (!db || !appData.isFirebaseConnected) {
+                throw new Error('Firebase غير متصل');
+            }
+            
+            try {
+                // حفظ الإشعار في Firebase
+                await db.collection('notifications').add({
+                    patientId: patientId,
+                    medication: medication,
+                    message: message,
+                    timestamp: new Date().toISOString(),
+                    read: false,
+                    type: 'medication_taken'
+                });
+                
+                console.log(`✅ إشعار Firebase تم إرساله لـ: ${patientId}`);
+                return true;
+            } catch (error) {
+                console.error('❌ خطأ في إرسال إشعار Firebase:', error);
+                throw error;
+            }
+        }
+
+        // بدء نظام التذكيرات
+        function startReminderSystem() {
+            if (notificationInterval) {
+                clearInterval(notificationInterval);
+            }
+            
+            notificationInterval = setInterval(() => {
+                checkReminders();
+                updateUpcomingTimeSlots();
+            }, 60000);
+            
+            checkReminders();
+            updateUpcomingTimeSlots();
+        }
+
+        // التحقق من التذكيرات
+        function checkReminders() {
+            if (!appData.notificationsEnabled) return;
+            
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            medicationTimes.forEach(timeSlot => {
+                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
+                const hasUntakenMeds = medsInSlot.some(med => {
+                    const medKey = `${med.name}-${med.time}`;
+                    return !appData.medications[medKey];
+                });
+                
+                if (!hasUntakenMeds) return;
+                
+                const reminderTime = new Date();
+                reminderTime.setHours(timeSlot.hour);
+                reminderTime.setMinutes(timeSlot.minute - appData.notificationSettings.reminderBefore);
+                reminderTime.setSeconds(0);
+                
+                const timeDiff = Math.abs(reminderTime - now);
+                if (timeDiff < 60000) {
+                    sendReminderNotification(timeSlot, medsInSlot);
+                }
+            });
+        }
+
+        // إرسال إشعار تذكير
+        function sendReminderNotification(timeSlot, medications) {
+            const untakenMeds = medications.filter(med => {
+                const medKey = `${med.name}-${timeSlot.time}`;
+                return !appData.medications[medKey];
+            });
+            
+            if (untakenMeds.length === 0) return;
+            
+            const medNames = untakenMeds.map(med => med.name).join(', ');
+            const title = `⏰ وقت الأدوية - ${timeSlot.name}`;
+            const body = `يجب أخذ: ${medNames}`;
+            
+            showNotyNotification(title, body, 'warning');
+            sendBrowserNotification(title, body);
+            
+            const historyEntry = {
+                type: 'reminder',
+                time: new Date().toLocaleTimeString('ar-EG'),
+                message: `تذكير: ${timeSlot.name} - ${medNames}`,
+                timestamp: new Date().toISOString()
+            };
+            
+            appData.history.unshift(historyEntry);
+            if (appData.history.length > 20) {
+                appData.history = appData.history.slice(0, 20);
+            }
+            
+            updateHistoryList();
+            autoSaveData();
+        }
+
+        // تحديث الأوقات القادمة
+        function updateUpcomingTimeSlots() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('upcoming');
+            });
+            
+            medicationTimes.forEach(timeSlot => {
+                const timeDiff = (timeSlot.hour * 60 + timeSlot.minute) - (currentHour * 60 + currentMinute);
+                
+                if (timeDiff > 0 && timeDiff <= 60) {
+                    const slotElement = document.querySelector(`.time-slot[data-time="${timeSlot.time}"]`);
+                    if (slotElement) {
+                        slotElement.classList.add('upcoming');
+                    }
+                }
+            });
+        }
+
+        // تحديث التذكيرات
+        function updateReminders() {
+            updateTodayNotifications();
+            updateNextReminder();
+            updateUpcomingTimeSlots();
+        }
+
+        // تحديث التذكيرات اليوم
+        function updateTodayNotifications() {
+            const container = document.getElementById('today-notifications');
+            const now = new Date();
+            const currentHour = now.getHours();
+            
+            const upcomingTimes = medicationTimes.filter(time => time.hour > currentHour);
+            
+            if (upcomingTimes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-history">
+                        <i class="fas fa-bell-slash"></i>
+                        <p>لا توجد تذكيرات قادمة اليوم</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            upcomingTimes.forEach(timeSlot => {
+                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
+                const untakenMeds = medsInSlot.filter(med => {
+                    const medKey = `${med.name}-${timeSlot.time}`;
+                    return !appData.medications[medKey];
+                });
+                
+                if (untakenMeds.length === 0) return;
+                
+                const timeString = `${timeSlot.hour}:${timeSlot.minute.toString().padStart(2, '0')}`;
+                const medNames = untakenMeds.map(med => med.name).join(', ');
+                
+                html += `
+                    <div class="notification-item">
+                        <div>
+                            <strong>${timeSlot.name}</strong><br>
+                            <small>${timeString} - ${medNames}</small>
+                        </div>
+                        <span class="notification-time">${timeString}</span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html || `
+                <div class="empty-history">
+                    <i class="fas fa-check-circle"></i>
+                    <p>جميع أدوية اليوم أخذت</p>
+                </div>
+            `;
+        }
+
+        // تحديث مؤشر التذكير القادم
+        function updateNextReminder() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            let nextReminder = null;
+            let nextReminderTime = null;
+            
+            medicationTimes.forEach(timeSlot => {
+                if (timeSlot.hour < currentHour || (timeSlot.hour === currentHour && timeSlot.minute <= currentMinute)) {
+                    return;
+                }
+                
+                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
+                const hasUntakenMeds = medsInSlot.some(med => {
+                    const medKey = `${med.name}-${timeSlot.time}`;
+                    return !appData.medications[medKey];
+                });
+                
+                if (!hasUntakenMeds) return;
+                
+                const reminderTime = new Date();
+                reminderTime.setHours(timeSlot.hour);
+                reminderTime.setMinutes(timeSlot.minute - appData.notificationSettings.reminderBefore);
+                reminderTime.setSeconds(0);
+                
+                if (!nextReminderTime || reminderTime < nextReminderTime) {
+                    nextReminderTime = reminderTime;
+                    nextReminder = {
+                        timeSlot: timeSlot,
+                        medications: medsInSlot,
+                        time: reminderTime
+                    };
+                }
+            });
+            
+            const reminderElement = document.getElementById('next-reminder');
+            if (nextReminder) {
+                const timeString = nextReminder.time.toLocaleTimeString('ar-EG', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                const medNames = nextReminder.medications.map(med => med.name).join(', ');
+                
+                document.getElementById('next-reminder-time').textContent = timeString;
+                document.getElementById('next-reminder-med').textContent = medNames;
+                reminderElement.style.display = 'block';
+            } else {
+                reminderElement.style.display = 'none';
+            }
+        }
+
+        // إظهار إشعار Noty
+        function showNotyNotification(title, message, type = 'success') {
+            new Noty({
+                type: type,
+                layout: 'bottomRight',
+                theme: 'nest',
+                text: `<strong>${title}</strong><br>${message}`,
+                timeout: 10000,
+                progressBar: true,
+                closeWith: ['click', 'button'],
+                animation: {
+                    open: 'noty_effects_open',
+                    close: 'noty_effects_close'
+                }
+            }).show();
+        }
+
+        // إرسال إشعار المتصفح
+        function sendBrowserNotification(title, body) {
+            if (!("Notification" in window)) {
+                console.log("هذا المتصفح لا يدعم إشعارات سطح المكتب");
+                return;
+            }
+            
+            if (Notification.permission === "granted") {
+                const notification = new Notification(title, {
+                    body: body,
+                    icon: '/icon.png',
+                    tag: 'medication-reminder',
+                    renotify: true,
+                    requireInteraction: true
+                });
+                
+                notification.onclick = function() {
+                    window.focus();
+                    notification.close();
+                };
+            } else if (Notification.permission !== "denied") {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        appData.notificationSettings.permissionGranted = true;
+                        autoSaveData();
+                    }
+                });
+            }
+        }
+
+        // التحقق من إذن الإشعارات
+        function checkNotificationPermission() {
+            if ("Notification" in window) {
+                if (Notification.permission === "granted") {
+                    appData.notificationSettings.permissionGranted = true;
+                    document.getElementById('request-permission').style.display = 'none';
+                } else {
+                    document.getElementById('request-permission').style.display = 'block';
+                }
+            }
+        }
+
         // إضافة أحداث للأزرار
         function initButtons() {
+            // أزرار النظام الأساسية
             document.getElementById('reset-day').addEventListener('click', resetDay);
             document.getElementById('save-data').addEventListener('click', manualSaveData);
             document.getElementById('generate-share').addEventListener('click', generateShareLink);
@@ -2612,9 +2491,11 @@
             document.getElementById('sync-now').addEventListener('click', syncNow);
             document.getElementById('export-data').addEventListener('click', exportData);
             
-            // أحداث الإشعارات
+            // أزرار الإشعارات
             document.getElementById('request-permission').addEventListener('click', requestNotificationPermission);
             document.getElementById('test-notification').addEventListener('click', testNotification);
+            
+            // أحداث إعدادات الإشعارات
             document.getElementById('enable-notifications').addEventListener('change', function() {
                 appData.notificationsEnabled = this.checked;
                 autoSaveData();
@@ -2643,6 +2524,7 @@
                 autoSaveData();
             });
             
+            // أحداث بيانات المريض
             document.getElementById('patient-name-input').addEventListener('change', function() {
                 appData.patientName = this.value;
                 document.getElementById('patient-name').textContent = this.value;
@@ -2664,12 +2546,93 @@
                         setupRealtimeSync();
                         showNotyNotification(
                             'تم تغيير المعرف',
-                            `تم تغيير معرف المريض إلى: ${newPatientId}<br>تأكد أن والدك يستخدم نفس المعرف!`,
+                            `تم تغيير معرف المريض إلى: ${newPatientId}`,
                             'info'
                         );
                     }
                 }
             });
+            
+            // أزرار مقدم الرعاية
+            document.getElementById('toggle-caregiver-notifications').addEventListener('click', toggleCaregiverNotifications);
+            document.getElementById('save-caregiver-settings').addEventListener('click', saveCaregiverSettings);
+            document.getElementById('test-caregiver-notification').addEventListener('click', testCaregiverNotification);
+        }
+
+        // تفعيل/إيقاف إشعارات مقدم الرعاية
+        function toggleCaregiverNotifications() {
+            appData.caregiverNotifications.enabled = !appData.caregiverNotifications.enabled;
+            
+            if (appData.caregiverNotifications.enabled && !appData.caregiverNotifications.contactInfo) {
+                showNotyNotification(
+                    'يرجى إدخال جهة الاتصال',
+                    'الرجاء إدخال رقم الهاتف أو البريد الإلكتروني لمقدم الرعاية',
+                    'warning'
+                );
+                appData.caregiverNotifications.enabled = false;
+            }
+            
+            updateCaregiverUI();
+            autoSaveData();
+            
+            const status = appData.caregiverNotifications.enabled ? 'مفعلة' : 'معطلة';
+            showNotyNotification(
+                `إشعارات مقدم الرعاية ${status}`,
+                `تم ${status} إشعارات مقدم الرعاية`,
+                appData.caregiverNotifications.enabled ? 'success' : 'info'
+            );
+        }
+
+        // حفظ إعدادات مقدم الرعاية
+        function saveCaregiverSettings() {
+            appData.caregiverNotifications.contactType = document.getElementById('caregiver-contact-type').value;
+            appData.caregiverNotifications.contactInfo = document.getElementById('caregiver-contact').value.trim();
+            appData.caregiverNotifications.messageTemplate = document.getElementById('caregiver-message-template').value;
+            
+            if (appData.caregiverNotifications.enabled && !appData.caregiverNotifications.contactInfo) {
+                showNotyNotification(
+                    'خطأ في الحفظ',
+                    'الرجاء إدخال جهة الاتصال لمقدم الرعاية',
+                    'error'
+                );
+                return;
+            }
+            
+            updateCaregiverUI();
+            autoSaveData();
+            
+            showNotyNotification(
+                'تم الحفظ',
+                'تم حفظ إعدادات مقدم الرعاية بنجاح',
+                'success'
+            );
+        }
+
+        // اختبار إشعار مقدم الرعاية
+        function testCaregiverNotification() {
+            if (!appData.caregiverNotifications.contactInfo) {
+                showNotyNotification(
+                    'خطأ في الاختبار',
+                    'الرجاء إدخال جهة الاتصال لمقدم الرعاية أولاً',
+                    'error'
+                );
+                return;
+            }
+            
+            // استخدام دواء وهمي للاختبار
+            const testCheckbox = document.createElement('input');
+            testCheckbox.type = 'checkbox';
+            testCheckbox.checked = true;
+            testCheckbox.setAttribute('data-med', 'دواء تجريبي');
+            testCheckbox.setAttribute('data-time', 'test');
+            
+            sendCaregiverNotification(testCheckbox);
+            
+            showNotyNotification(
+                'اختبار الإشعار',
+                'جارٍ إرسال إشعار اختبار لمقدم الرعاية',
+                'info'
+            );
         }
 
         // طلب إذن الإشعارات
@@ -2695,43 +2658,20 @@
         function testNotification() {
             showNotyNotification(
                 '🔔 اختبار الإشعارات',
-                'هذا إشعار اختبار لنظام تذكير الأدوية. ستصلك إشعارات مشابهة عند موعد أدويتك.',
+                'هذا إشعار اختبار لنظام تذكير الأدوية',
                 'info'
             );
             
-            // محاولة إرسال إشعار المتصفح
             sendBrowserNotification(
                 '🔔 اختبار الإشعارات',
                 'هذا إشعار اختبار لنظام تذكير الأدوية'
             );
-            
-            // تشغيل صوت اختبار (إذا كان متاحاً)
-            if (appData.notificationSettings.reminderSound !== 'none') {
-                playNotificationSound();
-            }
         }
 
-        // تشغيل صوت الإشعار
-        function playNotificationSound() {
-            try {
-                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioContext.createOscillator();
-                const gainNode = audioContext.createGain();
-                
-                oscillator.connect(gainNode);
-                gainNode.connect(audioContext.destination);
-                
-                oscillator.frequency.value = 800;
-                oscillator.type = 'sine';
-                
-                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
-                
-                oscillator.start(audioContext.currentTime);
-                oscillator.stop(audioContext.currentTime + 1);
-            } catch (error) {
-                console.log("❌ لا يمكن تشغيل الصوت:", error);
-            }
+        // حفظ البيانات يدويًا
+        async function manualSaveData() {
+            await autoSaveData();
+            showNotyNotification('تم الحفظ', 'تم حفظ البيانات بنجاح!', 'success');
         }
 
         // بدء يوم جديد
@@ -2772,7 +2712,7 @@
             
             showNotyNotification(
                 'تم إنشاء الرابط',
-                `معرف المريض: ${appData.patientId}<br>شارك هذا المعرف مع والدك`,
+                `معرف المريض: ${appData.patientId}`,
                 'success'
             );
         }
@@ -2815,6 +2755,87 @@
                 console.error('❌ خطأ في المزامنة:', error);
                 showNotyNotification('فشلت المزامنة', 'تحقق من اتصال الإنترنت.', 'error');
             }
+        }
+
+        // تحميل البيانات من Firebase
+        async function loadFromFirebase() {
+            if (!db || !appData.isFirebaseConnected) {
+                console.log("⚠️ Firebase غير متصل، تحميل محلي فقط");
+                return null;
+            }
+            
+            try {
+                const doc = await db.collection("patients").doc(appData.patientId).get();
+                
+                if (doc.exists) {
+                    const data = doc.data();
+                    console.log("✅ تم تحميل البيانات من Firebase:", data);
+                    return data;
+                } else {
+                    console.log("ℹ️ لا توجد بيانات على Firebase، سيتم إنشاء جديدة");
+                    return null;
+                }
+            } catch (error) {
+                console.error("❌ خطأ في تحميل البيانات من Firebase:", error);
+                return null;
+            }
+        }
+
+        // تحديث واجهة المستخدم مع بيانات Firebase
+        function updateUIWithFirebaseData(data) {
+            if (!data) return;
+            
+            if (data.patientName && data.patientName !== appData.patientName) {
+                document.getElementById('patient-name-input').value = data.patientName;
+                document.getElementById('patient-name').textContent = data.patientName;
+                appData.patientName = data.patientName;
+            }
+            
+            if (data.caregiverName && data.caregiverName !== appData.caregiverName) {
+                document.getElementById('caregiver-name').value = data.caregiverName;
+                appData.caregiverName = data.caregiverName;
+            }
+            
+            if (data.notificationSettings) {
+                appData.notificationSettings = data.notificationSettings;
+                updateNotificationSettings();
+            }
+            
+            if (data.caregiverNotifications) {
+                appData.caregiverNotifications = data.caregiverNotifications;
+                updateCaregiverUI();
+                updateCaregiverNotificationHistory();
+            }
+            
+            if (data.medications) {
+                Object.keys(data.medications).forEach(medKey => {
+                    if (JSON.stringify(appData.medications[medKey]) !== JSON.stringify(data.medications[medKey])) {
+                        appData.medications[medKey] = data.medications[medKey];
+                    }
+                });
+                
+                allMedications.forEach(med => {
+                    const checkbox = document.getElementById(med.id);
+                    if (checkbox) {
+                        const medKey = `${med.name}-${med.time}`;
+                        const shouldBeChecked = data.medications[medKey] ? true : false;
+                        
+                        if (checkbox.checked !== shouldBeChecked) {
+                            checkbox.checked = shouldBeChecked;
+                            updateMedicationUI(checkbox, false);
+                        }
+                    }
+                });
+                
+                updateProgress();
+            }
+            
+            if (data.history && JSON.stringify(data.history) !== JSON.stringify(appData.history)) {
+                appData.history = data.history;
+                updateHistoryList();
+            }
+            
+            updateReminders();
         }
 
         // مسح السجل
