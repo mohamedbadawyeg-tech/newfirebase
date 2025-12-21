@@ -106,6 +106,15 @@
             box-shadow: 0 3px 10px rgba(0,0,0,0.08);
         }
         
+        .medication-management-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
         .dashboard {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -538,35 +547,6 @@
             color: var(--primary);
         }
         
-        .time-checkboxes {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .time-checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            background: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-            cursor: pointer;
-        }
-        
-        .time-checkbox-item input {
-            width: auto;
-            margin: 0;
-        }
-        
-        .checkbox-label {
-            margin: 0;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-        
         .repeated-meds {
             background: #f3e5f5;
             padding: 15px;
@@ -819,33 +799,6 @@
             border-radius: 50%;
         }
         
-        /* أنماط التقويم */
-        .calendar-container {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            margin-bottom: 25px;
-            display: none;
-            border: 2px solid var(--primary);
-        }
-        
-        .calendar-container.show {
-            display: block;
-            animation: slideDown 0.3s ease;
-        }
-        
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
         /* مؤشر التذكير القادم */
         .next-reminder {
             background: linear-gradient(135deg, var(--notification), #ff9800);
@@ -879,6 +832,265 @@
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+
+        /* أنماط النافذة المنبثقة */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .modal-header h3 {
+            color: white;
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* أنماط أيام التكرار */
+        .repeat-days {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .day-checkbox {
+            display: flex;
+            align-items: center;
+            background: #f1f1f1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .day-checkbox:hover {
+            background: #e0e0e0;
+        }
+        
+        .day-checkbox input[type="checkbox"] {
+            margin-left: 8px;
+        }
+        
+        /* أنماط قائمة إدارة الأدوية */
+        .medication-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .medication-list-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .medication-list-info {
+            flex-grow: 1;
+            text-align: right;
+        }
+        
+        .medication-list-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .medication-list-time {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .medication-list-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .edit-btn {
+            color: var(--primary);
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .edit-btn:hover {
+            background: rgba(52, 152, 219, 0.2);
+        }
+        
+        .delete-btn {
+            color: var(--warning);
+            background: rgba(231, 76, 60, 0.1);
+        }
+        
+        .delete-btn:hover {
+            background: rgba(231, 76, 60, 0.2);
+        }
+        
+        .medication-list-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .empty-medication-list {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-medication-list i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .time-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        
+        .critical-badge {
+            background: var(--warning);
+            margin-right: 5px;
+        }
+        
+        .search-bar {
+            margin-bottom: 20px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .search-bar input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: #f1f1f1;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            background: #e0e0e0;
+        }
+        
+        .filter-btn.active:hover {
+            background: #2980b9;
         }
     </style>
 </head>
@@ -915,6 +1127,21 @@
                 </div>
             </div>
         </header>
+
+        <!-- قسم إدارة الأدوية -->
+        <div class="medication-management-section">
+            <div class="button-group">
+                <button class="btn btn-success" id="add-medication-btn">
+                    <i class="fas fa-plus-circle"></i> إضافة دواء جديد
+                </button>
+                <button class="btn btn-warning" id="manage-medications-btn">
+                    <i class="fas fa-pills"></i> إدارة الأدوية
+                </button>
+                <button class="btn" id="save-all-changes">
+                    <i class="fas fa-save"></i> حفظ جميع التغييرات
+                </button>
+            </div>
+        </div>
         
         <!-- مؤشر التذكير القادم -->
         <div class="next-reminder" id="next-reminder" style="display: none;">
@@ -1487,6 +1714,175 @@
         <span>جاري الاتصال بـ Firebase...</span>
     </div>
 
+    <!-- نافذة منبثقة لإضافة/تحرير دواء -->
+    <div class="modal-overlay" id="medication-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-pills"></i> <span id="modal-title">إضافة دواء جديد</span></h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="med-name-input">اسم الدواء *</label>
+                    <input type="text" id="med-name-input" placeholder="أدخل اسم الدواء">
+                </div>
+                
+                <div class="input-group">
+                    <label for="med-dosage-input">الجرعة *</label>
+                    <input type="text" id="med-dosage-input" placeholder="مثال: قرص واحد، ٢ سم، بخة واحدة">
+                </div>
+                
+                <div class="input-group">
+                    <label for="med-notes-input">ملاحظات</label>
+                    <textarea id="med-notes-input" rows="2" placeholder="أدخل ملاحظات حول الدواء"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="med-time-select">وقت الدواء *</label>
+                    <select id="med-time-select">
+                        <option value="morning-fasting">الصباح على الريق (7:00 صباحاً)</option>
+                        <option value="after-breakfast">بعد الفطار (9:00 صباحاً)</option>
+                        <option value="before-lunch">قبل الغداء (1:00 ظهراً)</option>
+                        <option value="after-lunch">بعد الغداء (3:00 عصراً)</option>
+                        <option value="afternoon">العصر (5:00 عصراً)</option>
+                        <option value="6pm">الساعة 6 مساءً (6:00 مساءً)</option>
+                        <option value="after-dinner">بعد العشاء (8:00 مساءً)</option>
+                        <option value="before-bed">قبل النوم (10:00 مساءً)</option>
+                        <option value="custom">وقت مخصص</option>
+                    </select>
+                </div>
+                
+                <div class="custom-time-input" id="custom-time-input" style="display: none;">
+                    <div class="input-group">
+                        <label for="custom-time-name">اسم الوقت المخصص</label>
+                        <input type="text" id="custom-time-name" placeholder="مثال: بعد الظهر، وقت متأخر">
+                    </div>
+                    <div class="input-group">
+                        <label>الساعة والدقيقة</label>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="custom-hour" style="flex: 1;">
+                                <option value="0">12</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">1</option>
+                                <option value="14">2</option>
+                                <option value="15">3</option>
+                                <option value="16">4</option>
+                                <option value="17">5</option>
+                                <option value="18">6</option>
+                                <option value="19">7</option>
+                                <option value="20">8</option>
+                                <option value="21">9</option>
+                                <option value="22">10</option>
+                                <option value="23">11</option>
+                            </select>
+                            <select id="custom-minute" style="flex: 1;">
+                                <option value="0">:00</option>
+                                <option value="15">:15</option>
+                                <option value="30">:30</option>
+                                <option value="45">:45</option>
+                            </select>
+                            <select id="custom-period" style="flex: 1;">
+                                <option value="am">صباحاً</option>
+                                <option value="pm">مساءً</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="med-critical-checkbox">
+                        <input type="checkbox" id="med-critical-checkbox">
+                        <span style="margin-right: 8px;">دواء حرج ⚠️ (يظهر في التنبيهات الأمنية)</span>
+                    </label>
+                </div>
+                
+                <div class="input-group">
+                    <label for="med-repeat-days">أيام التكرار</label>
+                    <div class="repeat-days">
+                        <label class="day-checkbox">
+                            <input type="checkbox" value="0" checked> الأحد
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" value="1" checked> الإثنين
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" value="2" checked> الثلاثاء
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" value="3" checked> الأربعاء
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" value="4" checked> الخميس
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" value="5" checked> الجمعة
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" value="6" checked> السبت
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="med-frequency">التكرار</label>
+                    <select id="med-frequency">
+                        <option value="daily">يومي</option>
+                        <option value="weekly">أسبوعي</option>
+                        <option value="monthly">شهري</option>
+                        <option value="once">مرة واحدة</option>
+                        <option value="as-needed">حسب الحاجة</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" id="modal-delete-btn" style="display: none;">
+                    <i class="fas fa-trash"></i> حذف الدواء
+                </button>
+                <button class="btn" id="modal-cancel-btn">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+                <button class="btn btn-success" id="modal-save-btn">
+                    <i class="fas fa-save"></i> حفظ الدواء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإدارة الأدوية -->
+    <div class="modal-overlay" id="manage-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-pills"></i> إدارة الأدوية</h3>
+                <button class="modal-close" id="manage-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="medication-list-container" id="medication-list-container">
+                    <!-- قائمة الأدوية ستظهر هنا -->
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>جاري تحميل الأدوية...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="manage-modal-close-btn">
+                    <i class="fas fa-times"></i> إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ⚠️ ⚠️ ⚠️ تنبيه مهم: استبدل هذا الكود بكود Firebase الخاص بك ⚠️ ⚠️ ⚠️
         const firebaseConfig = {
@@ -1552,6 +1948,10 @@
             { id: 'med-acetyl-night', name: 'Acetyl Cysteine', time: 'before-bed', critical: false }
         ];
 
+        // الأدوية المضافة من قبل المستخدم
+        let customMedications = [];
+        let editingMedicationId = null;
+
         // أوقات الأدوية
         const medicationTimes = [
             { time: "morning-fasting", hour: 7, minute: 0, name: "الصباح على الريق" },
@@ -1590,6 +1990,9 @@
             // إضافة أحداث للأزرار
             initButtons();
             
+            // تهيئة إدارة الأدوية
+            initMedicationManagement();
+            
             // تحديث التقدم
             updateProgress();
             
@@ -1611,6 +2014,560 @@
             // بدء نظام التذكيرات
             startReminderSystem();
         });
+
+        // تهيئة إدارة الأدوية
+        function initMedicationManagement() {
+            // تحميل الأدوية المخصصة
+            loadCustomMedications();
+            
+            // إضافة الأدوية المخصصة إلى الواجهة
+            updateMedicationUIInTimeSlots();
+            
+            // إضافة أحداث للأزرار
+            document.getElementById('add-medication-btn').addEventListener('click', () => openAddMedicationModal());
+            document.getElementById('manage-medications-btn').addEventListener('click', () => openManageMedicationsModal());
+            document.getElementById('save-all-changes').addEventListener('click', saveAllChanges);
+            
+            // أحداث النافذة المنبثقة
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('manage-modal-close').addEventListener('click', closeManageModal);
+            document.getElementById('manage-modal-close-btn').addEventListener('click', closeManageModal);
+            document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+            document.getElementById('modal-save-btn').addEventListener('click', saveMedication);
+            document.getElementById('modal-delete-btn').addEventListener('click', deleteMedication);
+            
+            // أحداث اختيار الوقت المخصص
+            document.getElementById('med-time-select').addEventListener('change', function() {
+                document.getElementById('custom-time-input').style.display = 
+                    this.value === 'custom' ? 'block' : 'none';
+            });
+        }
+
+        // تحميل الأدوية المخصصة
+        function loadCustomMedications() {
+            const saved = localStorage.getItem('customMedications');
+            if (saved) {
+                try {
+                    customMedications = JSON.parse(saved);
+                } catch (error) {
+                    console.error('❌ خطأ في تحميل الأدوية المخصصة:', error);
+                    customMedications = [];
+                }
+            }
+        }
+
+        // حفظ الأدوية المخصصة
+        function saveCustomMedications() {
+            localStorage.setItem('customMedications', JSON.stringify(customMedications));
+            
+            // تحديث بيانات Firebase إذا كان متصلاً
+            if (appData.isFirebaseConnected) {
+                saveToFirebase();
+            }
+        }
+
+        // تحديث واجهة الأدوية في الأوقات
+        function updateMedicationUIInTimeSlots() {
+            // إزالة الأدوية المخصصة القديمة
+            document.querySelectorAll('.medication-item.custom').forEach(item => {
+                item.remove();
+            });
+            
+            // إضافة الأدوية المخصصة الجديدة
+            customMedications.forEach(med => {
+                addMedicationToTimeSlot(med);
+            });
+            
+            // تحديث إجمالي الأدوية والتقدم
+            updateAllMedicationsList();
+            updateProgress();
+        }
+
+        // إضافة دواء إلى وقت محدد
+        function addMedicationToTimeSlot(medication) {
+            const timeSlot = medication.time;
+            const timeSlotElement = document.querySelector(`.time-slot[data-time="${timeSlot}"]`);
+            
+            if (!timeSlotElement) {
+                // إنشاء وقت مخصص إذا لم يكن موجوداً
+                createCustomTimeSlot(medication);
+                return;
+            }
+            
+            const medicationItem = document.createElement('div');
+            medicationItem.className = `medication-item custom ${medication.critical ? 'critical-med' : ''}`;
+            medicationItem.setAttribute('data-med', medication.name);
+            medicationItem.setAttribute('data-time', medication.time);
+            medicationItem.setAttribute('data-id', medication.id);
+            
+            const medKey = `${medication.name}-${medication.time}`;
+            const isTaken = appData.medications[medKey] ? true : false;
+            
+            medicationItem.innerHTML = `
+                <div class="medication-info">
+                    <div class="med-name">${medication.name} ${medication.critical ? '⚠️' : ''}</div>
+                    <div class="med-dosage">${medication.dosage}</div>
+                    ${medication.notes ? `<div class="med-notes">${medication.notes}</div>` : ''}
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="med-checkbox custom" id="${medication.id}" 
+                           data-med="${medication.name}" data-time="${medication.time}"
+                           ${isTaken ? 'checked' : ''}>
+                    <span class="checkmark"></span>
+                </div>
+            `;
+            
+            timeSlotElement.appendChild(medicationItem);
+            
+            // إضافة حدث للـ checkbox
+            const checkbox = medicationItem.querySelector('.med-checkbox');
+            checkbox.addEventListener('change', function() {
+                updateMedicationUI(this, true);
+                updateProgress();
+                updateHistory(this);
+                updateReminders();
+                sendCaregiverNotification(this);
+            });
+            
+            const checkmark = checkbox.nextElementSibling;
+            if (checkmark) {
+                checkmark.addEventListener('click', function() {
+                    checkbox.checked = !checkbox.checked;
+                    checkbox.dispatchEvent(new Event('change'));
+                });
+            }
+        }
+
+        // إنشاء وقت مخصص
+        function createCustomTimeSlot(medication) {
+            const container = document.querySelector('.medication-section');
+            const customTimeId = `custom-time-${medication.id}`;
+            
+            // التحقق إذا كان الوقت المخصص موجود بالفعل
+            let timeSlotElement = document.getElementById(customTimeId);
+            
+            if (!timeSlotElement) {
+                timeSlotElement = document.createElement('div');
+                timeSlotElement.className = 'time-slot custom-time';
+                timeSlotElement.id = customTimeId;
+                timeSlotElement.setAttribute('data-time', medication.time);
+                timeSlotElement.setAttribute('data-hour', medication.hour || 0);
+                timeSlotElement.setAttribute('data-minute', medication.minute || 0);
+                
+                const timeName = medication.timeName || 'وقت مخصص';
+                const timeString = medication.hour ? 
+                    `${medication.hour}:${medication.minute.toString().padStart(2, '0')}` : 
+                    '--:--';
+                
+                timeSlotElement.innerHTML = `
+                    <div class="time-title">
+                        <i class="fas fa-clock"></i> ${timeName}
+                        <span class="notification-time">⏰ ${timeString}</span>
+                    </div>
+                `;
+                
+                // إدراج الوقت المخصص في المكان المناسب بناءً على الساعة
+                const allTimeSlots = Array.from(document.querySelectorAll('.time-slot:not(.custom-time)'));
+                let inserted = false;
+                
+                for (let i = 0; i < allTimeSlots.length; i++) {
+                    const slot = allTimeSlots[i];
+                    const slotHour = parseInt(slot.getAttribute('data-hour'));
+                    const slotMinute = parseInt(slot.getAttribute('data-minute'));
+                    
+                    const medHour = medication.hour || 0;
+                    const medMinute = medication.minute || 0;
+                    
+                    if (medHour < slotHour || (medHour === slotHour && medMinute < slotMinute)) {
+                        slot.parentNode.insertBefore(timeSlotElement, slot);
+                        inserted = true;
+                        break;
+                    }
+                }
+                
+                if (!inserted) {
+                    container.appendChild(timeSlotElement);
+                }
+            }
+            
+            // إضافة الدواء إلى الوقت المخصص
+            addMedicationToTimeSlot(medication);
+        }
+
+        // فتح نافذة إضافة دواء
+        function openAddMedicationModal(medication = null) {
+            const modal = document.getElementById('medication-modal');
+            const title = document.getElementById('modal-title');
+            const deleteBtn = document.getElementById('modal-delete-btn');
+            
+            if (medication) {
+                // وضع التحرير
+                title.textContent = 'تعديل دواء';
+                editingMedicationId = medication.id;
+                
+                // تعبئة البيانات
+                document.getElementById('med-name-input').value = medication.name;
+                document.getElementById('med-dosage-input').value = medication.dosage;
+                document.getElementById('med-notes-input').value = medication.notes || '';
+                document.getElementById('med-critical-checkbox').checked = medication.critical || false;
+                
+                // وقت الدواء
+                const timeSlot = medicationTimes.find(t => t.time === medication.time);
+                if (timeSlot) {
+                    document.getElementById('med-time-select').value = medication.time;
+                } else {
+                    // وقت مخصص
+                    document.getElementById('med-time-select').value = 'custom';
+                    document.getElementById('custom-time-name').value = medication.timeName || '';
+                    document.getElementById('custom-time-input').style.display = 'block';
+                    
+                    if (medication.customTime) {
+                        const hour = medication.customTime.hour;
+                        const minute = medication.customTime.minute;
+                        
+                        document.getElementById('custom-hour').value = hour;
+                        document.getElementById('custom-minute').value = minute;
+                        document.getElementById('custom-period').value = hour >= 12 ? 'pm' : 'am';
+                    }
+                }
+                
+                // أيام التكرار
+                if (medication.repeatDays) {
+                    medication.repeatDays.forEach(day => {
+                        const checkbox = document.querySelector(`.day-checkbox input[value="${day}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+                
+                // التكرار
+                document.getElementById('med-frequency').value = medication.frequency || 'daily';
+                
+                deleteBtn.style.display = 'inline-block';
+            } else {
+                // وضع الإضافة
+                title.textContent = 'إضافة دواء جديد';
+                editingMedicationId = null;
+                deleteBtn.style.display = 'none';
+                
+                // تفريغ الحقول
+                document.getElementById('med-name-input').value = '';
+                document.getElementById('med-dosage-input').value = '';
+                document.getElementById('med-notes-input').value = '';
+                document.getElementById('med-critical-checkbox').checked = false;
+                document.getElementById('med-time-select').value = 'morning-fasting';
+                document.getElementById('med-frequency').value = 'daily';
+                document.getElementById('custom-time-input').style.display = 'none';
+                
+                // تحديد جميع أيام الأسبوع
+                document.querySelectorAll('.day-checkbox input').forEach(cb => {
+                    cb.checked = true;
+                });
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        // فتح نافذة إدارة الأدوية
+        function openManageMedicationsModal() {
+            const modal = document.getElementById('manage-modal');
+            modal.style.display = 'flex';
+            updateMedicationList();
+        }
+
+        // إغلاق النوافذ المنبثقة
+        function closeModal() {
+            document.getElementById('medication-modal').style.display = 'none';
+        }
+
+        function closeManageModal() {
+            document.getElementById('manage-modal').style.display = 'none';
+        }
+
+        // حفظ الدواء
+        function saveMedication() {
+            const name = document.getElementById('med-name-input').value.trim();
+            const dosage = document.getElementById('med-dosage-input').value.trim();
+            const notes = document.getElementById('med-notes-input').value.trim();
+            const critical = document.getElementById('med-critical-checkbox').checked;
+            const timeSelect = document.getElementById('med-time-select').value;
+            const frequency = document.getElementById('med-frequency').value;
+            
+            // التحقق من البيانات المطلوبة
+            if (!name || !dosage) {
+                showNotyNotification('خطأ في الإدخال', 'الرجاء إدخال اسم الدواء والجرعة', 'error');
+                return;
+            }
+            
+            let timeData = {};
+            
+            if (timeSelect === 'custom') {
+                const timeName = document.getElementById('custom-time-name').value.trim() || 'وقت مخصص';
+                const hour = parseInt(document.getElementById('custom-hour').value);
+                const minute = parseInt(document.getElementById('custom-minute').value);
+                const period = document.getElementById('custom-period').value;
+                
+                // تحويل إلى تنسيق 24 ساعة
+                let finalHour = hour;
+                if (period === 'pm' && hour < 12) finalHour += 12;
+                if (period === 'am' && hour === 12) finalHour = 0;
+                
+                timeData = {
+                    time: `custom-${Date.now()}`,
+                    timeName: timeName,
+                    customTime: { hour: finalHour, minute: minute },
+                    hour: finalHour,
+                    minute: minute
+                };
+            } else {
+                const timeSlot = medicationTimes.find(t => t.time === timeSelect);
+                timeData = {
+                    time: timeSelect,
+                    timeName: timeSlot ? timeSlot.name : timeSelect,
+                    hour: timeSlot ? timeSlot.hour : 0,
+                    minute: timeSlot ? timeSlot.minute : 0
+                };
+            }
+            
+            // جمع أيام التكرار
+            const repeatDays = [];
+            document.querySelectorAll('.day-checkbox input:checked').forEach(cb => {
+                repeatDays.push(parseInt(cb.value));
+            });
+            
+            const medication = {
+                id: editingMedicationId || `custom-${Date.now()}`,
+                name: name,
+                dosage: dosage,
+                notes: notes,
+                critical: critical,
+                frequency: frequency,
+                repeatDays: repeatDays,
+                addedDate: new Date().toISOString(),
+                isCustom: true,
+                ...timeData
+            };
+            
+            if (editingMedicationId) {
+                // تحديث الدواء الموجود
+                const index = customMedications.findIndex(m => m.id === editingMedicationId);
+                if (index !== -1) {
+                    medication.addedDate = customMedications[index].addedDate;
+                    customMedications[index] = medication;
+                }
+            } else {
+                // إضافة دواء جديد
+                customMedications.push(medication);
+            }
+            
+            saveCustomMedications();
+            updateMedicationUIInTimeSlots();
+            closeModal();
+            
+            showNotyNotification(
+                'تم الحفظ',
+                editingMedicationId ? 'تم تحديث الدواء بنجاح' : 'تم إضافة الدواء الجديد بنجاح',
+                'success'
+            );
+            
+            // إعادة تحميل قائمة الأدوية في نافذة الإدارة
+            if (document.getElementById('manage-modal').style.display === 'flex') {
+                updateMedicationList();
+            }
+        }
+
+        // حذف الدواء
+        function deleteMedication() {
+            if (!editingMedicationId) return;
+            
+            if (confirm('هل أنت متأكد من حذف هذا الدواء؟')) {
+                customMedications = customMedications.filter(m => m.id !== editingMedicationId);
+                saveCustomMedications();
+                updateMedicationUIInTimeSlots();
+                closeModal();
+                
+                showNotyNotification('تم الحذف', 'تم حذف الدواء بنجاح', 'success');
+                
+                if (document.getElementById('manage-modal').style.display === 'flex') {
+                    updateMedicationList();
+                }
+            }
+        }
+
+        // تحديث قائمة الأدوية في نافذة الإدارة
+        function updateMedicationList(searchTerm = '', filter = 'all') {
+            const container = document.getElementById('medication-list-container');
+            
+            // دمج الأدوية الأساسية مع المخصصة
+            const allMeds = [...customMedications];
+            
+            if (allMeds.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-medication-list">
+                        <i class="fas fa-pills"></i>
+                        <p>لا توجد أدوية مضافة</p>
+                        <p>استخدم زر "إضافة دواء جديد" لإضافة أدويتك الخاصة</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // فلترة الأدوية
+            let filteredMeds = allMeds;
+            
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filteredMeds = filteredMeds.filter(med => 
+                    med.name.toLowerCase().includes(term) ||
+                    med.dosage.toLowerCase().includes(term) ||
+                    (med.notes && med.notes.toLowerCase().includes(term))
+                );
+            }
+            
+            if (filter === 'critical') {
+                filteredMeds = filteredMeds.filter(med => med.critical);
+            } else if (filter === 'morning') {
+                filteredMeds = filteredMeds.filter(med => 
+                    med.hour < 12 || (med.time && med.time.includes('morning') || med.time.includes('breakfast'))
+                );
+            } else if (filter === 'afternoon') {
+                filteredMeds = filteredMeds.filter(med => 
+                    (med.hour >= 12 && med.hour < 18) || 
+                    (med.time && (med.time.includes('lunch') || med.time.includes('afternoon')))
+                );
+            } else if (filter === 'evening') {
+                filteredMeds = filteredMeds.filter(med => 
+                    med.hour >= 18 || 
+                    (med.time && (med.time.includes('dinner') || med.time.includes('bed') || med.time.includes('6pm')))
+                );
+            }
+            
+            if (filteredMeds.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-medication-list">
+                        <i class="fas fa-search"></i>
+                        <p>لا توجد نتائج</p>
+                        <p>حاول البحث بكلمات مختلفة</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = `
+                <div class="search-bar">
+                    <input type="text" id="med-search-input" placeholder="بحث عن دواء..." value="${searchTerm}">
+                </div>
+                <div class="filter-options">
+                    <button class="filter-btn ${filter === 'all' ? 'active' : ''}" data-filter="all">الكل</button>
+                    <button class="filter-btn ${filter === 'critical' ? 'active' : ''}" data-filter="critical">حرجة ⚠️</button>
+                    <button class="filter-btn ${filter === 'morning' ? 'active' : ''}" data-filter="morning">صباحية</button>
+                    <button class="filter-btn ${filter === 'afternoon' ? 'active' : ''}" data-filter="afternoon">ظهرية</button>
+                    <button class="filter-btn ${filter === 'evening' ? 'active' : ''}" data-filter="evening">مسائية</button>
+                </div>
+            `;
+            
+            filteredMeds.forEach(med => {
+                const timeName = med.timeName || getTimeSlotName(med.time);
+                const medKey = `${med.name}-${med.time}`;
+                const isTaken = appData.medications[medKey] ? true : false;
+                
+                html += `
+                    <div class="medication-list-item ${isTaken ? 'status-taken' : ''}">
+                        <div class="medication-list-actions">
+                            <button class="action-btn edit-btn" data-id="${med.id}" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" data-id="${med.id}" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="medication-list-info">
+                            <div class="medication-list-name">
+                                ${med.name} ${med.critical ? '<span class="critical-badge">⚠️</span>' : ''}
+                            </div>
+                            <div class="medication-list-time">
+                                <span class="time-badge">${timeName}</span>
+                                ${med.dosage}
+                                ${med.notes ? `<br><small>${med.notes}</small>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // إضافة أحداث البحث والفلترة
+            document.getElementById('med-search-input').addEventListener('input', function(e) {
+                updateMedicationList(e.target.value, filter);
+            });
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const newFilter = this.getAttribute('data-filter');
+                    updateMedicationList(searchTerm, newFilter);
+                });
+            });
+            
+            // إضافة أحداث الأزرار
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const medId = this.getAttribute('data-id');
+                    const medication = customMedications.find(m => m.id === medId);
+                    if (medication) {
+                        closeManageModal();
+                        openAddMedicationModal(medication);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const medId = this.getAttribute('data-id');
+                    if (confirm('هل أنت متأكد من حذف هذا الدواء؟')) {
+                        customMedications = customMedications.filter(m => m.id !== medId);
+                        saveCustomMedications();
+                        updateMedicationUIInTimeSlots();
+                        updateMedicationList(searchTerm, filter);
+                        showNotyNotification('تم الحذف', 'تم حذف الدواء بنجاح', 'success');
+                    }
+                });
+            });
+        }
+
+        // حفظ جميع التغييرات
+        async function saveAllChanges() {
+            try {
+                await autoSaveData();
+                saveCustomMedications();
+                showNotyNotification('تم الحفظ', 'تم حفظ جميع التغييرات بنجاح', 'success');
+            } catch (error) {
+                console.error('❌ خطأ في حفظ التغييرات:', error);
+                showNotyNotification('خطأ في الحفظ', 'حدث خطأ أثناء حفظ التغييرات', 'error');
+            }
+        }
+
+        // الحصول على اسم وقت الدواء
+        function getTimeSlotName(timeKey) {
+            const timeSlot = medicationTimes.find(t => t.time === timeKey);
+            return timeSlot ? timeSlot.name : timeKey;
+        }
+
+        // تحديث قائمة جميع الأدوية
+        function updateAllMedicationsList() {
+            // دمج الأدوية الأساسية مع المخصصة
+            const allMeds = [...allMedications];
+            
+            customMedications.forEach(med => {
+                allMeds.push({
+                    id: med.id,
+                    name: med.name,
+                    time: med.time,
+                    critical: med.critical
+                });
+            });
+            
+            return allMeds;
+        }
 
         // تهيئة Firebase
         function initializeFirebase() {
@@ -1697,6 +2654,7 @@
                 
                 await db.collection("patients").doc(appData.patientId).set({
                     ...appData,
+                    customMedications: customMedications,
                     lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
                 
@@ -1884,7 +2842,8 @@
 
         // تحديث التقدم
         function updateProgress() {
-            const totalMeds = allMedications.length;
+            const allMeds = updateAllMedicationsList();
+            const totalMeds = allMeds.length;
             const takenMeds = Object.keys(appData.medications).length;
             const remainingMeds = totalMeds - takenMeds;
             const progressPercent = (takenMeds / totalMeds) * 100;
@@ -2026,7 +2985,8 @@
             const dateString = now.toLocaleDateString('ar-EG');
             
             // حساب التقدم
-            const totalMeds = allMedications.length;
+            const allMeds = updateAllMedicationsList();
+            const totalMeds = allMeds.length;
             const takenMeds = Object.keys(appData.medications).length;
             const progressPercent = Math.round((takenMeds / totalMeds) * 100);
             
@@ -2115,16 +3075,11 @@
             autoSaveData();
         }
 
-        // الحصول على اسم وقت الدواء
-        function getTimeSlotName(timeKey) {
-            const timeSlot = medicationTimes.find(t => t.time === timeKey);
-            return timeSlot ? timeSlot.name : timeKey;
-        }
-
         // الحصول على حالة المريض
         function getPatientStatus() {
+            const allMeds = updateAllMedicationsList();
             const takenMeds = Object.keys(appData.medications).length;
-            const totalMeds = allMedications.length;
+            const totalMeds = allMeds.length;
             const percentage = Math.round((takenMeds / totalMeds) * 100);
             
             if (percentage === 0) return 'لم يبدأ اليوم بعد';
@@ -2236,10 +3191,24 @@
             const currentHour = now.getHours();
             const currentMinute = now.getMinutes();
             
-            medicationTimes.forEach(timeSlot => {
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
+            // دمج الأوقات القياسية مع الأوقات المخصصة
+            const allTimeSlots = [...medicationTimes];
+            
+            customMedications.forEach(med => {
+                if (med.hour && med.minute !== undefined && !allTimeSlots.find(t => t.time === med.time)) {
+                    allTimeSlots.push({
+                        time: med.time,
+                        hour: med.hour,
+                        minute: med.minute,
+                        name: med.timeName || 'وقت مخصص'
+                    });
+                }
+            });
+            
+            allTimeSlots.forEach(timeSlot => {
+                const medsInSlot = getAllMedicationsInTimeSlot(timeSlot.time);
                 const hasUntakenMeds = medsInSlot.some(med => {
-                    const medKey = `${med.name}-${med.time}`;
+                    const medKey = `${med.name}-${timeSlot.time}`;
                     return !appData.medications[medKey];
                 });
                 
@@ -2255,6 +3224,12 @@
                     sendReminderNotification(timeSlot, medsInSlot);
                 }
             });
+        }
+
+        // الحصول على جميع الأدوية في وقت محدد
+        function getAllMedicationsInTimeSlot(timeSlot) {
+            const allMeds = updateAllMedicationsList();
+            return allMeds.filter(med => med.time === timeSlot);
         }
 
         // إرسال إشعار تذكير
@@ -2299,7 +3274,21 @@
                 slot.classList.remove('upcoming');
             });
             
-            medicationTimes.forEach(timeSlot => {
+            // دمج الأوقات القياسية مع الأوقات المخصصة
+            const allTimeSlots = [...medicationTimes];
+            
+            customMedications.forEach(med => {
+                if (med.hour && med.minute !== undefined && !allTimeSlots.find(t => t.time === med.time)) {
+                    allTimeSlots.push({
+                        time: med.time,
+                        hour: med.hour,
+                        minute: med.minute,
+                        name: med.timeName || 'وقت مخصص'
+                    });
+                }
+            });
+            
+            allTimeSlots.forEach(timeSlot => {
                 const timeDiff = (timeSlot.hour * 60 + timeSlot.minute) - (currentHour * 60 + currentMinute);
                 
                 if (timeDiff > 0 && timeDiff <= 60) {
@@ -2324,7 +3313,21 @@
             const now = new Date();
             const currentHour = now.getHours();
             
-            const upcomingTimes = medicationTimes.filter(time => time.hour > currentHour);
+            // دمج الأوقات القياسية مع الأوقات المخصصة
+            const allTimeSlots = [...medicationTimes];
+            
+            customMedications.forEach(med => {
+                if (med.hour && med.minute !== undefined && !allTimeSlots.find(t => t.time === med.time)) {
+                    allTimeSlots.push({
+                        time: med.time,
+                        hour: med.hour,
+                        minute: med.minute,
+                        name: med.timeName || 'وقت مخصص'
+                    });
+                }
+            });
+            
+            const upcomingTimes = allTimeSlots.filter(time => time.hour > currentHour);
             
             if (upcomingTimes.length === 0) {
                 container.innerHTML = `
@@ -2338,7 +3341,7 @@
             
             let html = '';
             upcomingTimes.forEach(timeSlot => {
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
+                const medsInSlot = getAllMedicationsInTimeSlot(timeSlot.time);
                 const untakenMeds = medsInSlot.filter(med => {
                     const medKey = `${med.name}-${timeSlot.time}`;
                     return !appData.medications[medKey];
@@ -2377,12 +3380,26 @@
             let nextReminder = null;
             let nextReminderTime = null;
             
-            medicationTimes.forEach(timeSlot => {
+            // دمج الأوقات القياسية مع الأوقات المخصصة
+            const allTimeSlots = [...medicationTimes];
+            
+            customMedications.forEach(med => {
+                if (med.hour && med.minute !== undefined && !allTimeSlots.find(t => t.time === med.time)) {
+                    allTimeSlots.push({
+                        time: med.time,
+                        hour: med.hour,
+                        minute: med.minute,
+                        name: med.timeName || 'وقت مخصص'
+                    });
+                }
+            });
+            
+            allTimeSlots.forEach(timeSlot => {
                 if (timeSlot.hour < currentHour || (timeSlot.hour === currentHour && timeSlot.minute <= currentMinute)) {
                     return;
                 }
                 
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
+                const medsInSlot = getAllMedicationsInTimeSlot(timeSlot.time);
                 const hasUntakenMeds = medsInSlot.some(med => {
                     const medKey = `${med.name}-${timeSlot.time}`;
                     return !appData.medications[medKey];
@@ -2677,7 +3694,8 @@
         // بدء يوم جديد
         async function resetDay() {
             if (confirm('هل تريد بدء يوم جديد؟ سيتم إعادة تعيين جميع الأدوية.')) {
-                allMedications.forEach(med => {
+                const allMeds = updateAllMedicationsList();
+                allMeds.forEach(med => {
                     const checkbox = document.getElementById(med.id);
                     if (checkbox) {
                         checkbox.checked = false;
@@ -2807,6 +3825,11 @@
                 updateCaregiverNotificationHistory();
             }
             
+            if (data.customMedications) {
+                customMedications = data.customMedications;
+                updateMedicationUIInTimeSlots();
+            }
+            
             if (data.medications) {
                 Object.keys(data.medications).forEach(medKey => {
                     if (JSON.stringify(appData.medications[medKey]) !== JSON.stringify(data.medications[medKey])) {
@@ -2814,7 +3837,8 @@
                     }
                 });
                 
-                allMedications.forEach(med => {
+                const allMeds = updateAllMedicationsList();
+                allMeds.forEach(med => {
                     const checkbox = document.getElementById(med.id);
                     if (checkbox) {
                         const medKey = `${med.name}-${med.time}`;
@@ -2850,7 +3874,11 @@
 
         // تصدير البيانات
         function exportData() {
-            const dataStr = JSON.stringify(appData, null, 2);
+            const dataStr = JSON.stringify({
+                ...appData,
+                customMedications: customMedications
+            }, null, 2);
+            
             const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
             
             const exportFileDefaultName = `medtracker_${appData.patientId}_${new Date().toISOString().split('T')[0]}.json`;
