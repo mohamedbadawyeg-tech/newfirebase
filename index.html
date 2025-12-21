@@ -1121,18 +1121,6 @@
                         </div>
                     </div>
                     
-                    <div class="medication-item" data-med="Covapraviv">
-                        <div class="medication-info">
-                            <div class="med-name">Covapraviv 200 mg</div>
-                            <div class="med-dosage">4 أقراص</div>
-                            <div class="med-notes">كل 12 ساعة - لحين انتهاء الجرعة</div>
-                        </div>
-                        <div class="checkbox-container">
-                            <input type="checkbox" class="med-checkbox" id="med-covapraviv-1" data-med="Covapraviv" data-time="after-breakfast">
-                            <span class="checkmark"></span>
-                        </div>
-                    </div>
-                    
                     <div class="medication-item" data-med="Acetyl Cysteine">
                         <div class="medication-info">
                             <div class="med-name">Acetyl Cysteine</div>
@@ -1338,18 +1326,6 @@
                         </div>
                     </div>
                     
-                    <div class="medication-item" data-med="Covapraviv">
-                        <div class="medication-info">
-                            <div class="med-name">Covapraviv 200 mg</div>
-                            <div class="med-dosage">4 أقراص</div>
-                            <div class="med-notes">كل 12 ساعة - الجرعة المسائية</div>
-                        </div>
-                        <div class="checkbox-container">
-                            <input type="checkbox" class="med-checkbox" id="med-covapraviv-2" data-med="Covapraviv" data-time="before-bed">
-                            <span class="checkmark"></span>
-                        </div>
-                    </div>
-                    
                     <div class="medication-item" data-med="Acetyl Cysteine">
                         <div class="medication-info">
                             <div class="med-name">Acetyl Cysteine</div>
@@ -1411,7 +1387,6 @@
                     <h4><i class="fas fa-history"></i> أدوية متكررة</h4>
                     <p><strong>Aldomet:</strong> 2 قرص كل 8 ساعات (3 مرات يوميًا)</p>
                     <p><strong>Eliquis:</strong> قرص كل 12 ساعة</p>
-                    <p><strong>Covapraviv:</strong> 4 أقراص كل 12 ساعة</p>
                     <p><strong>Acetyl Cysteine:</strong> كيس كل 12 ساعة</p>
                 </div>
                 
@@ -1526,7 +1501,7 @@
             scheduledReminders: []
         };
 
-        // جميع الأدوية في النظام
+        // جميع الأدوية في النظام (بدون Covapraviv)
         const allMedications = [
             { id: 'med-examide', name: 'Examide', time: 'morning-fasting', critical: false },
             { id: 'med-norvasc', name: 'Norvasc', time: 'morning-fasting', critical: false },
@@ -1534,7 +1509,6 @@
             { id: 'med-corvid', name: 'Corvid', time: 'morning-fasting', critical: false },
             { id: 'med-aldomet-1', name: 'Aldomet', time: 'after-breakfast', critical: false },
             { id: 'med-eliquis-1', name: 'Eliquis', time: 'after-breakfast', critical: true },
-            { id: 'med-covapraviv-1', name: 'Covapraviv', time: 'after-breakfast', critical: false },
             { id: 'med-acetyl-morning', name: 'Acetyl Cysteine', time: 'after-breakfast', critical: false },
             { id: 'med-forxiga', name: 'Forxiga', time: 'before-lunch', critical: false },
             { id: 'med-suprax', name: 'Suprax', time: 'after-lunch', critical: false },
@@ -1548,7 +1522,6 @@
             { id: 'med-spiriva', name: 'Spiriva', time: 'after-dinner', critical: false },
             { id: 'med-eliquis-2', name: 'Eliquis', time: 'before-bed', critical: true },
             { id: 'med-aldomet-3', name: 'Aldomet', time: 'before-bed', critical: false },
-            { id: 'med-covapraviv-2', name: 'Covapraviv', time: 'before-bed', critical: false },
             { id: 'med-acetyl-night', name: 'Acetyl Cysteine', time: 'before-bed', critical: false }
         ];
 
