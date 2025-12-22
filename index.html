@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام متابعة الأدوية المتشارك</title>
+    <title>نظام متابعة الأدوية - المريض</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- إضافة مكتبات Firebase -->
+    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"></script>
     
-    <!-- إضافة مكتبة Noty للإشعارات الجميلة -->
+    <!-- Noty for notifications -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
     
@@ -157,6 +157,7 @@
         .time-title {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             color: var(--dark);
             font-size: 1.3rem;
             margin-bottom: 15px;
@@ -165,7 +166,6 @@
         }
         
         .time-title i {
-            margin-left: 10px;
             color: var(--primary);
         }
         
@@ -638,7 +638,6 @@
             border-right: 3px solid var(--notification);
         }
         
-        /* تحسينات لـ Checkboxes */
         .checkmark:hover {
             background-color: #e0e0e0;
         }
@@ -651,7 +650,6 @@
             background-color: rgba(46, 204, 113, 0.05);
         }
         
-        /* إضافة مؤشر الحفظ التلقائي */
         .save-indicator {
             position: fixed;
             bottom: 20px;
@@ -678,7 +676,6 @@
             100% { opacity: 0; transform: translateY(-10px); }
         }
         
-        /* إضافة مؤشر حالة Firebase */
         .firebase-status {
             position: fixed;
             bottom: 20px;
@@ -710,7 +707,6 @@
             background-color: var(--warning);
         }
         
-        /* أنماط الإشعارات */
         .notification-badge {
             position: absolute;
             top: -8px;
@@ -730,7 +726,7 @@
         .notification-time {
             color: var(--notification);
             font-weight: bold;
-            margin-right: 10px;
+            font-size: 0.9rem;
         }
         
         .reminder-icon {
@@ -738,7 +734,6 @@
             margin-left: 10px;
         }
         
-        /* زر الإذن بالإشعارات */
         .notification-permission-btn {
             width: 100%;
             margin-top: 10px;
@@ -819,34 +814,6 @@
             border-radius: 50%;
         }
         
-        /* أنماط التقويم */
-        .calendar-container {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            margin-bottom: 25px;
-            display: none;
-            border: 2px solid var(--primary);
-        }
-        
-        .calendar-container.show {
-            display: block;
-            animation: slideDown 0.3s ease;
-        }
-        
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* مؤشر التذكير القادم */
         .next-reminder {
             background: linear-gradient(135deg, var(--notification), #ff9800);
             color: white;
@@ -859,7 +826,6 @@
             animation: pulse 2s infinite;
         }
         
-        /* رسالة التحميل */
         .loading {
             text-align: center;
             padding: 20px;
@@ -880,18 +846,98 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        
+        .fcm-token-box {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid var(--secondary);
+            word-break: break-all;
+            font-size: 0.9rem;
+        }
+        
+        .fcm-token {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            border: 1px dashed #ccc;
+        }
+        
+        .caregiver-device-info {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .device-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .device-item:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-input {
+            display: none;
+        }
+        
+        .contact-input.show {
+            display: block;
+        }
+        
+        .missed-medication {
+            opacity: 0.7;
+            position: relative;
+        }
+        
+        .missed-medication:after {
+            content: "⚠️ متأخر";
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            background: var(--warning);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+        
+        .send-notification-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .send-notification-btn:hover {
+            background: #f57c00;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-pills"></i> نظام متابعة الأدوية المتشارك</h1>
-            <p>تابع أدويتك وشارك التقدم مع مقدم الرعاية أو أحد أفراد العائلة</p>
+            <h1><i class="fas fa-pills"></i> نظام متابعة الأدوية - المريض</h1>
+            <p>سجل أدويتك وأرسل إشعارات لمقدم الرعاية تلقائياً</p>
             
             <div class="header-info">
                 <div class="info-card">
                     <div class="info-title">اسم المريض</div>
-                    <div class="info-value" id="patient-name">مريض الأدوية</div>
+                    <div class="info-value" id="patient-name">جاري التحميل...</div>
                 </div>
                 
                 <div class="info-card">
@@ -910,13 +956,12 @@
                 </div>
                 
                 <div class="info-card">
-                    <div class="info-title">حالة المشاركة</div>
-                    <div class="info-value" id="share-status">جاري التحميل...</div>
+                    <div class="info-title">حالة الإشعارات</div>
+                    <div class="info-value" id="notification-status">جاري التحميل...</div>
                 </div>
             </div>
         </header>
         
-        <!-- مؤشر التذكير القادم -->
         <div class="next-reminder" id="next-reminder" style="display: none;">
             <i class="fas fa-bell"></i> التذكير القادم: <span id="next-reminder-time">--:--</span> - <span id="next-reminder-med">لا توجد تذكيرات</span>
         </div>
@@ -925,102 +970,59 @@
             <div class="medication-section">
                 <h2><i class="fas fa-calendar-check"></i> جدول الأدوية اليومي</h2>
                 
-                <div class="notification-box">
-                    <h3><i class="fas fa-bell"></i> إعدادات التذكير والإشعارات</h3>
-                    <div class="notification-settings">
-                        <div class="notification-item">
-                            <span>تفعيل التذكيرات</span>
-                            <label class="switch">
-                                <input type="checkbox" id="enable-notifications" checked>
-                                <span class="slider round"></span>
-                            </label>
-                        </div>
-                        <div class="notification-item">
-                            <span>تذكير قبل الموعد بـ</span>
-                            <select id="reminder-before">
-                                <option value="5">5 دقائق</option>
-                                <option value="10" selected>10 دقائق</option>
-                                <option value="15">15 دقائق</option>
-                                <option value="30">30 دقيقة</option>
-                                <option value="60">ساعة</option>
-                            </select>
-                        </div>
-                        <div class="notification-item">
-                            <span>تكرار التذكير كل</span>
-                            <select id="reminder-repeat">
-                                <option value="5">5 دقائق</option>
-                                <option value="10">10 دقائق</option>
-                                <option value="15" selected>15 دقائق</option>
-                                <option value="30">30 دقيقة</option>
-                                <option value="0">لا تكرر</option>
-                            </select>
-                        </div>
-                        <div class="notification-item">
-                            <span>نغمة التذكير</span>
-                            <select id="reminder-sound">
-                                <option value="default" selected>النغمة الافتراضية</option>
-                                <option value="gentle">نغمة لطيفة</option>
-                                <option value="urgent">نغمة عاجلة</option>
-                                <option value="none">بدون صوت</option>
-                            </select>
-                        </div>
-                        <button class="btn notification-permission-btn" id="request-permission">
-                            <i class="fas fa-bell"></i> طلب إذن الإشعارات
-                        </button>
-                        <button class="btn" id="test-notification" style="margin-top: 10px; width: 100%;">
-                            <i class="fas fa-play"></i> اختبار الإشعار
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- قسم إشعارات مقدم الرعاية -->
+                <!-- إعدادات الإشعارات لمقدم الرعاية -->
                 <div class="caregiver-box">
-                    <h3><i class="fas fa-user-nurse"></i> إشعارات مقدم الرعاية</h3>
+                    <h3><i class="fas fa-bell"></i> إعدادات إشعارات مقدم الرعاية</h3>
+                    
                     <div class="caregiver-status">
                         <div class="status-indicator">
-                            <div class="status-dot inactive" id="caregiver-status-dot"></div>
-                            <span id="caregiver-status-text">غير مفعل</span>
+                            <div class="status-dot active" id="caregiver-status-dot"></div>
+                            <span id="caregiver-status-text">مفعّل</span>
                         </div>
-                        <button class="btn btn-caregiver" id="toggle-caregiver-notifications">
-                            <i class="fas fa-bell"></i> تفعيل الإشعارات
+                        <button class="btn btn-caregiver" id="test-caregiver-notification">
+                            <i class="fas fa-paper-plane"></i> إرسال إشعار اختبار
                         </button>
                     </div>
                     
                     <div class="input-group">
-                        <label for="caregiver-contact-type">نوع الاتصال</label>
-                        <select id="caregiver-contact-type">
-                            <option value="whatsapp">واتساب</option>
-                            <option value="email">بريد إلكتروني</option>
-                            <option value="sms">رسالة نصية</option>
-                            <option value="firebase">Firebase (تطبيق الوالد)</option>
-                        </select>
+                        <label for="caregiver-name">اسم مقدم الرعاية</label>
+                        <input type="text" id="caregiver-name" placeholder="أدخل اسم مقدم الرعاية" value="إبني/إبنتي">
                     </div>
                     
                     <div class="input-group">
-                        <label for="caregiver-contact">جهة الاتصال (رقم هاتف / بريد إلكتروني)</label>
-                        <input type="text" id="caregiver-contact" placeholder="مثال: +201234567890 أو parent@example.com">
-                    </div>
-                    
-                    <div class="input-group">
-                        <label for="caregiver-message-template">قالب الرسالة</label>
-                        <textarea id="caregiver-message-template" rows="3" placeholder="رسالة مخصصة للإشعارات...">
-تم أخذ دواء [MEDICATION] في وقت [TIME] بتاريخ [DATE]
-الحالة الصحية: [STATUS]
-التقدم اليومي: [PROGRESS]%
-                        </textarea>
+                        <label for="caregiver-fcm-token">رمز FCM لمقدم الرعاية</label>
+                        <input type="text" id="caregiver-fcm-token" placeholder="الصق رمز FCM هنا" value="">
+                        <p class="instructions" style="color: #e74c3c; font-weight: bold;">
+                            ⚠️ اطلب من مقدم الرعاية إرسال رمز FCM الخاص به واضغط حفظ
+                        </p>
                     </div>
                     
                     <div class="button-group">
                         <button class="btn btn-success" id="save-caregiver-settings">
                             <i class="fas fa-save"></i> حفظ الإعدادات
                         </button>
-                        <button class="btn" id="test-caregiver-notification">
-                            <i class="fas fa-paper-plane"></i> اختبار الإشعار
+                        <button class="btn" id="get-fcm-token">
+                            <i class="fas fa-key"></i> الحصول على رمزي FCM
+                        </button>
+                    </div>
+                    
+                    <div id="my-fcm-token-box" class="fcm-token-box" style="display: none;">
+                        <h4><i class="fas fa-user"></i> رمز FCM الخاص بي</h4>
+                        <div class="fcm-token" id="my-fcm-token-display">جاري توليد الرمز...</div>
+                        <p class="instructions">شارك هذا الرمز إذا طلب منك مقدم الرعاية</p>
+                        <button class="btn" id="copy-my-token">
+                            <i class="fas fa-copy"></i> نسخ رمزي
                         </button>
                     </div>
                     
                     <div class="caregiver-notification-history" id="caregiver-notification-history">
-                        <!-- سجل الإشعارات المرسلة -->
+                        <h4><i class="fas fa-history"></i> آخر الإشعارات المرسلة</h4>
+                        <div id="notifications-sent-list">
+                            <div class="empty-history">
+                                <i class="fas fa-paper-plane"></i>
+                                <p>لم يتم إرسال أي إشعارات بعد</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
@@ -1088,6 +1090,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="morning-fasting">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- بعد الفطار -->
@@ -1132,6 +1138,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="after-breakfast">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- قبل الغداء -->
@@ -1152,6 +1162,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="before-lunch">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- بعد الغداء -->
@@ -1184,6 +1198,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="after-lunch">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- العصر -->
@@ -1217,6 +1235,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="afternoon">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- الساعة 6 مساءً -->
@@ -1237,6 +1259,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="6pm">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- بعد العشاء -->
@@ -1293,6 +1319,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="after-dinner">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- قبل النوم -->
@@ -1337,6 +1367,10 @@
                             <span class="checkmark"></span>
                         </div>
                     </div>
+                    
+                    <button class="send-notification-btn" data-time="before-bed">
+                        <i class="fas fa-bell"></i> إرسال إشعار للمراقب عن هذه المجموعة
+                    </button>
                 </div>
                 
                 <!-- تقدم اليوم -->
@@ -1357,29 +1391,30 @@
                         <button class="btn" id="save-data">
                             <i class="fas fa-save"></i> حفظ البيانات يدوياً
                         </button>
+                        <button class="btn btn-warning" id="mark-all-taken">
+                            <i class="fas fa-check-double"></i> تعليم الكل كمأخوذ
+                        </button>
+                        <button class="btn btn-caregiver" id="send-summary-notification">
+                            <i class="fas fa-bell"></i> إرسال ملخص للمراقب
+                        </button>
                     </div>
                 </div>
             </div>
             
             <div class="sidebar">
-                <h2><i class="fas fa-share-alt"></i> المشاركة والمتابعة</h2>
+                <h2><i class="fas fa-user"></i> معلوماتي وإعداداتي</h2>
                 
                 <div class="warning-box">
-                    <h4><i class="fas fa-user-md"></i> معلومات المريض</h4>
+                    <h4><i class="fas fa-user-md"></i> معلوماتي الشخصية</h4>
                     <div class="input-group">
-                        <label for="patient-name-input">اسم المريض</label>
-                        <input type="text" id="patient-name-input" placeholder="أدخل اسم المريض" value="مريض الأدوية">
+                        <label for="patient-name-input">اسمي</label>
+                        <input type="text" id="patient-name-input" placeholder="أدخل اسمك" value="والد/والدة">
                     </div>
                     
                     <div class="input-group">
-                        <label for="caregiver-name">اسم مقدم الرعاية</label>
-                        <input type="text" id="caregiver-name" placeholder="اسم الشخص الذي يتابع معك">
-                    </div>
-                    
-                    <div class="input-group">
-                        <label for="patient-id-input">معرف المريض (مشاركة)</label>
+                        <label for="patient-id-input">معرفي الشخصي</label>
                         <input type="text" id="patient-id-input" placeholder="patient_001" value="patient_001">
-                        <p class="instructions">استخدم نفس المعرف على جميع الأجهزة للمشاركة</p>
+                        <p class="instructions">استخدم نفس المعرف على جميع أجهزتك</p>
                     </div>
                 </div>
                 
@@ -1392,7 +1427,7 @@
                 
                 <!-- إشعارات اليوم -->
                 <div class="notification-box">
-                    <h4><i class="fas fa-bell"></i> جدول التذكيرات اليوم</h4>
+                    <h4><i class="fas fa-bell"></i> جدول تذكيرات اليوم</h4>
                     <div id="today-notifications">
                         <div class="empty-history">
                             <i class="fas fa-bell-slash"></i>
@@ -1401,28 +1436,21 @@
                     </div>
                 </div>
                 
-                <div class="share-link" id="share-link-container">
-                    <label>رابط المشاركة:</label>
-                    <input type="text" id="share-link" readonly>
-                    <div class="button-group">
-                        <button class="btn" id="copy-link">
-                            <i class="fas fa-copy"></i> نسخ الرابط
-                        </button>
+                <!-- حالة اتصال Firebase -->
+                <div class="notification-settings">
+                    <h4><i class="fas fa-wifi"></i> حالة الاتصال</h4>
+                    <div class="status-indicator">
+                        <div class="status-dot" id="firebase-connection-dot"></div>
+                        <span id="firebase-connection-text">جاري الاتصال...</span>
                     </div>
-                </div>
-                
-                <div class="button-group" style="margin-top: 15px; width: 100%;">
-                    <button class="btn btn-success" id="generate-share" style="flex: 1;">
-                        <i class="fas fa-link"></i> إنشاء رابط المشاركة
-                    </button>
-                    <button class="btn" id="sync-now" style="flex: 1;">
+                    <button class="btn" id="sync-now" style="width: 100%; margin-top: 10px;">
                         <i class="fas fa-sync-alt"></i> مزامنة الآن
                     </button>
                 </div>
                 
                 <!-- سجل المتابعة -->
                 <div class="history-section">
-                    <h3><i class="fas fa-history"></i> سجل المتابعة</h3>
+                    <h3><i class="fas fa-history"></i> سجل متابعتي</h3>
                     
                     <div id="history-list">
                         <div class="empty-history" id="empty-history">
@@ -1438,32 +1466,30 @@
                         <i class="fas fa-trash-alt"></i> مسح السجل
                     </button>
                     <button class="btn" id="export-data">
-                        <i class="fas fa-download"></i> تصدير البيانات
+                        <i class="fas fa-download"></i> تصدير بياناتي
                     </button>
                 </div>
             </div>
         </div>
         
         <footer>
-            <p>نظام متابعة الأدوية المتشارك &copy; 2023 | صمم لمساعدة المرضى ومقدمي الرعاية على متابعة الأدوية بدقة</p>
-            <p>جميع المعلومات الطبية يجب مراجعتها مع الطبيب المعالج أو الصيدلي</p>
+            <p>نظام متابعة الأدوية للمريض &copy; 2023 | كل ضغطة على دواء ترسل إشعار لمقدم الرعاية</p>
+            <p>جميع المعلومات الطبية يجب مراجعتها مع الطبيب المعالج</p>
             <p id="last-save-time" style="margin-top: 10px; font-size: 0.8rem;"></p>
         </footer>
     </div>
 
-    <!-- مؤشر الحفظ التلقائي -->
     <div class="save-indicator" id="save-indicator">
         <i class="fas fa-check-circle"></i> تم الحفظ تلقائياً
     </div>
 
-    <!-- حالة اتصال Firebase -->
     <div class="firebase-status offline" id="firebase-status">
         <div class="status-dot offline"></div>
         <span>جاري الاتصال بـ Firebase...</span>
     </div>
 
     <script>
-        // ⚠️ ⚠️ ⚠️ تنبيه مهم: استبدل هذا الكود بكود Firebase الخاص بك ⚠️ ⚠️ ⚠️
+        // ⚠️ استبدل هذا التكوين بمعلومات مشروعك من Firebase
         const firebaseConfig = {
             apiKey: "AIzaSyAMJjeucsuWiIrOKJ19AK6VT9zLS7ZB6MY",
             authDomain: "medtrackmamdouh.firebaseapp.com",
@@ -1475,33 +1501,22 @@
 
         // بيانات التطبيق
         const appData = {
-            patientName: "مريض الأدوية",
-            caregiverName: "",
+            patientName: "والد/والدة",
+            caregiverName: "إبني/إبنتي",
             patientId: "patient_001",
+            caregiverToken: "", // سيتم ملؤه من الإعدادات
             medications: {},
             history: [],
-            shareLink: "",
-            today: new Date().toDateString(),
-            lastSave: null,
-            isFirebaseConnected: false,
+            sentNotifications: [],
+            fcmToken: "",
             notificationsEnabled: true,
-            caregiverNotifications: {
-                enabled: false,
-                contactType: "whatsapp",
-                contactInfo: "",
-                messageTemplate: "تم أخذ دواء [MEDICATION] في وقت [TIME] بتاريخ [DATE]\nالحالة الصحية: [STATUS]\nالتقدم اليومي: [PROGRESS]%",
-                notificationsHistory: []
-            },
-            notificationSettings: {
-                reminderBefore: 10,
-                reminderRepeat: 15,
-                reminderSound: "default",
-                permissionGranted: false
-            },
-            scheduledReminders: []
+            caregiverNotificationsEnabled: true,
+            isFirebaseConnected: false,
+            today: new Date().toDateString(),
+            lastSave: null
         };
 
-        // جميع الأدوية في النظام (بدون Covapraviv)
+        // جميع الأدوية في النظام
         const allMedications = [
             { id: 'med-examide', name: 'Examide', time: 'morning-fasting', critical: false },
             { id: 'med-norvasc', name: 'Norvasc', time: 'morning-fasting', critical: false },
@@ -1540,93 +1555,86 @@
         // متغيرات Firebase
         let firebaseApp;
         let db;
+        let messaging;
         let unsubscribeListener = null;
-        let messaging = null;
-
-        // متغيرات الإشعارات
-        let notificationInterval = null;
 
         // تهيئة التطبيق
-        document.addEventListener('DOMContentLoaded', function() {
-            // تهيئة Firebase
-            initializeFirebase();
-            
-            // تحديث تاريخ اليوم
-            updateCurrentDate();
-            
-            // تحميل البيانات المحفوظة
-            loadSavedData();
-            
-            // إضافة أحداث لمربعات الاختيار
-            initCheckboxes();
-            
-            // إضافة أحداث للأزرار
-            initButtons();
-            
-            // تحديث التقدم
-            updateProgress();
-            
-            // تحديث السجل
-            updateHistoryList();
-            
-            // تحديث وقت الحفظ الأخير
-            updateLastSaveTime();
-            
-            // تحديث التذكيرات
-            updateReminders();
-            
-            // التحقق من إذن الإشعارات
-            checkNotificationPermission();
-            
-            // تحديث واجهة إشعارات مقدم الرعاية
-            updateCaregiverUI();
-            
-            // بدء نظام التذكيرات
-            startReminderSystem();
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await initializeFirebase();
+                updateCurrentDate();
+                loadSavedData();
+                initCheckboxes();
+                initButtons();
+                updateProgress();
+                updateHistoryList();
+                updateLastSaveTime();
+                updateReminders();
+                setupRealtimeSync();
+                
+                console.log('✅ نظام المريض جاهز للاستخدام');
+                showNotyNotification('مرحباً', 'النظام جاهز لتسجيل أدويتك وإرسال الإشعارات', 'success');
+            } catch (error) {
+                console.error('❌ خطأ في تهيئة التطبيق:', error);
+                showNotyNotification('خطأ في التهيئة', 'تعذر تحميل التطبيق بشكل صحيح', 'error');
+            }
         });
 
         // تهيئة Firebase
-        function initializeFirebase() {
+        async function initializeFirebase() {
             try {
+                // تهيئة Firebase App
                 firebaseApp = firebase.initializeApp(firebaseConfig);
                 db = firebase.firestore();
                 
                 // اختبار الاتصال
-                db.collection("test").doc("test").get()
-                    .then(() => {
-                        appData.isFirebaseConnected = true;
-                        updateFirebaseStatus(true);
-                        console.log("✅ Firebase متصل بنجاح");
-                        
-                        setupRealtimeSync();
-                    })
-                    .catch((error) => {
-                        console.error("❌ خطأ في اتصال Firebase:", error);
-                        updateFirebaseStatus(false);
-                    });
+                await db.collection("test").doc("test").get();
+                appData.isFirebaseConnected = true;
+                updateFirebaseStatus(true);
+                updateConnectionStatus(true);
+                console.log("✅ Firebase متصل بنجاح");
+                
+                // تهيئة Cloud Messaging
+                await initializeCloudMessaging();
+                
             } catch (error) {
                 console.error("❌ خطأ في تهيئة Firebase:", error);
                 updateFirebaseStatus(false);
+                updateConnectionStatus(false);
             }
         }
 
-        // تحديث حالة Firebase في الواجهة
-        function updateFirebaseStatus(isConnected) {
-            const statusElement = document.getElementById('firebase-status');
-            const shareStatusElement = document.getElementById('share-status');
-            
-            if (isConnected) {
-                statusElement.className = 'firebase-status online';
-                statusElement.querySelector('.status-dot').className = 'status-dot online';
-                statusElement.querySelector('span').textContent = 'متصـل بـ Firebase';
-                shareStatusElement.textContent = 'مفعلة - متزامن';
-                shareStatusElement.style.color = 'green';
-            } else {
-                statusElement.className = 'firebase-status offline';
-                statusElement.querySelector('.status-dot').className = 'status-dot offline';
-                statusElement.querySelector('span').textContent = 'غير متصل بـ Firebase';
-                shareStatusElement.textContent = 'محلي فقط';
-                shareStatusElement.style.color = 'orange';
+        // تهيئة Cloud Messaging
+        async function initializeCloudMessaging() {
+            try {
+                if (!firebase.messaging.isSupported()) {
+                    console.warn("⚠️ هذا المتصفح لا يدعم الإشعارات");
+                    return;
+                }
+                
+                messaging = firebase.messaging();
+                
+                // طلب إذن الإشعارات
+                const permission = await Notification.requestPermission();
+                
+                if (permission === 'granted') {
+                    try {
+                        // الحصول على رمز FCM الخاص بالمريض
+                        const token = await messaging.getToken({
+                            vapidKey: 'BL49xX41yCVy1aVd3Z34q5UqhVXk2-FsV23V4vE_5Ddx1GZvRUkG-P3N24DZ8n9PqQ4T4tWqJk3Z7hL9pQ6sLkA'
+                        });
+                        
+                        if (token) {
+                            appData.fcmToken = token;
+                            console.log("✅ تم الحصول على رمز FCM للمريض");
+                        }
+                    } catch (tokenError) {
+                        console.error("❌ خطأ في الحصول على رمز FCM:", tokenError);
+                    }
+                }
+                
+            } catch (error) {
+                console.error("❌ خطأ في تهيئة Cloud Messaging:", error);
             }
         }
 
@@ -1642,50 +1650,40 @@
                 .onSnapshot((doc) => {
                     if (doc.exists) {
                         const remoteData = doc.data();
-                        console.log("📥 تم استقبال تحديث من Firebase:", remoteData);
+                        console.log("📥 تم استقبال تحديث من Firebase");
                         
-                        Object.assign(appData, remoteData);
+                        mergeLocalDataWithRemote(remoteData);
                         updateUIWithFirebaseData(remoteData);
-                        localStorage.setItem('medicationTrackerData', JSON.stringify(appData));
-                        showSyncNotification("تم تحديث البيانات من الخادم");
-                        
-                        // تحديث التذكيرات بعد المزامنة
-                        updateReminders();
                     }
                 }, (error) => {
                     console.error("❌ خطأ في المزامنة:", error);
                 });
         }
 
-        // حفظ البيانات إلى Firebase
-        async function saveToFirebase() {
-            if (!db || !appData.isFirebaseConnected) {
-                console.log("⚠️ Firebase غير متصل، حفظ محلي فقط");
-                return false;
+        // دمج البيانات المحلية مع البيانات البعيدة
+        function mergeLocalDataWithRemote(remoteData) {
+            if (remoteData.patientName) {
+                appData.patientName = remoteData.patientName;
             }
             
-            try {
-                appData.lastSave = new Date().toISOString();
-                appData.today = new Date().toDateString();
-                
-                await db.collection("patients").doc(appData.patientId).set({
-                    ...appData,
-                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
-                
-                console.log("✅ تم حفظ البيانات في Firebase");
-                showSaveIndicator();
-                updateLastSaveTime();
-                return true;
-            } catch (error) {
-                console.error("❌ خطأ في حفظ البيانات إلى Firebase:", error);
-                return false;
+            if (remoteData.caregiverName) {
+                appData.caregiverName = remoteData.caregiverName;
             }
+            
+            if (remoteData.caregiverToken) {
+                appData.caregiverToken = remoteData.caregiverToken;
+            }
+            
+            if (remoteData.medications) {
+                Object.assign(appData.medications, remoteData.medications);
+            }
+            
+            localStorage.setItem('patientMedicationData', JSON.stringify(appData));
         }
 
         // تحميل البيانات المحفوظة
-        async function loadSavedData() {
-            const savedData = localStorage.getItem('medicationTrackerData');
+        function loadSavedData() {
+            const savedData = localStorage.getItem('patientMedicationData');
             if (savedData) {
                 try {
                     const parsedData = JSON.parse(savedData);
@@ -1693,18 +1691,14 @@
                     if (parsedData.today === appData.today) {
                         Object.assign(appData, parsedData);
                         
+                        // تحديث واجهة المستخدم
                         document.getElementById('patient-name-input').value = appData.patientName;
                         document.getElementById('patient-name').textContent = appData.patientName;
                         document.getElementById('caregiver-name').value = appData.caregiverName;
-                        document.getElementById('patient-id-input').value = appData.patientId || "patient_001";
+                        document.getElementById('patient-id-input').value = appData.patientId;
+                        document.getElementById('caregiver-fcm-token').value = appData.caregiverToken || "";
                         
-                        // تحميل إعدادات مقدم الرعاية
-                        if (appData.caregiverNotifications) {
-                            document.getElementById('caregiver-contact-type').value = appData.caregiverNotifications.contactType || "whatsapp";
-                            document.getElementById('caregiver-contact').value = appData.caregiverNotifications.contactInfo || "";
-                            document.getElementById('caregiver-message-template').value = appData.caregiverNotifications.messageTemplate || "تم أخذ دواء [MEDICATION] في وقت [TIME] بتاريخ [DATE]\nالحالة الصحية: [STATUS]\nالتقدم اليومي: [PROGRESS]%";
-                        }
-                        
+                        // تحديث حالة الأدوية
                         allMedications.forEach(med => {
                             const checkbox = document.getElementById(med.id);
                             if (checkbox) {
@@ -1723,63 +1717,67 @@
                 }
             }
             
-            if (appData.shareLink) {
-                document.getElementById('share-link').value = appData.shareLink;
-                document.getElementById('share-link-container').classList.add('active');
+            // تحميل سجل الإشعارات المرسلة
+            const savedNotifications = localStorage.getItem('sentNotifications');
+            if (savedNotifications) {
+                try {
+                    appData.sentNotifications = JSON.parse(savedNotifications);
+                    updateSentNotificationsDisplay();
+                } catch (error) {
+                    console.error('❌ خطأ في تحميل سجل الإشعارات:', error);
+                }
             }
             
-            // تحديث إعدادات الإشعارات
-            updateNotificationSettings();
-            
-            // تحديث واجهة مقدم الرعاية
-            updateCaregiverUI();
-            
-            // تحديث سجل إشعارات مقدم الرعاية
-            updateCaregiverNotificationHistory();
-        }
-
-        // تحديث إعدادات الإشعارات
-        function updateNotificationSettings() {
-            const savedSettings = localStorage.getItem('notificationSettings');
-            if (savedSettings) {
-                appData.notificationSettings = JSON.parse(savedSettings);
-            }
-            
-            document.getElementById('enable-notifications').checked = appData.notificationsEnabled;
-            document.getElementById('reminder-before').value = appData.notificationSettings.reminderBefore;
-            document.getElementById('reminder-repeat').value = appData.notificationSettings.reminderRepeat;
-            document.getElementById('reminder-sound').value = appData.notificationSettings.reminderSound;
+            updateProgress();
         }
 
         // الحفظ التلقائي للبيانات
         async function autoSaveData() {
-            appData.lastSave = new Date().toISOString();
-            localStorage.setItem('medicationTrackerData', JSON.stringify(appData));
-            localStorage.setItem('notificationSettings', JSON.stringify(appData.notificationSettings));
-            
-            const firebaseSaved = await saveToFirebase();
-            
-            if (firebaseSaved) {
+            try {
+                appData.lastSave = new Date().toISOString();
+                appData.today = new Date().toDateString();
+                
+                // حفظ محلي
+                localStorage.setItem('patientMedicationData', JSON.stringify(appData));
+                localStorage.setItem('sentNotifications', JSON.stringify(appData.sentNotifications));
+                
+                // حفظ على Firebase إذا كان متصلاً
+                if (appData.isFirebaseConnected) {
+                    await saveToFirebase();
+                }
+                
                 showSaveIndicator();
                 updateLastSaveTime();
+                
+            } catch (error) {
+                console.error('❌ خطأ في الحفظ التلقائي:', error);
             }
         }
 
-        // إظهار مؤشر الحفظ
-        function showSaveIndicator() {
-            const indicator = document.getElementById('save-indicator');
-            indicator.classList.remove('show');
-            void indicator.offsetWidth;
-            indicator.classList.add('show');
-        }
-
-        // إظهار إشعار المزامنة
-        function showSyncNotification(message) {
-            const indicator = document.getElementById('save-indicator');
-            indicator.innerHTML = `<i class="fas fa-sync-alt"></i> ${message}`;
-            indicator.classList.remove('show');
-            void indicator.offsetWidth;
-            indicator.classList.add('show');
+        // حفظ البيانات إلى Firebase
+        async function saveToFirebase() {
+            if (!db || !appData.isFirebaseConnected) {
+                return false;
+            }
+            
+            try {
+                await db.collection("patients").doc(appData.patientId).set({
+                    patientName: appData.patientName,
+                    caregiverName: appData.caregiverName,
+                    caregiverToken: appData.caregiverToken,
+                    patientId: appData.patientId,
+                    medications: appData.medications,
+                    history: appData.history.slice(0, 20),
+                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp(),
+                    lastSave: new Date().toISOString()
+                }, { merge: true });
+                
+                console.log("✅ تم حفظ بيانات المريض في Firebase");
+                return true;
+            } catch (error) {
+                console.error("❌ خطأ في حفظ البيانات إلى Firebase:", error);
+                return false;
+            }
         }
 
         // تحديث تاريخ اليوم
@@ -1795,10 +1793,42 @@
             if (appData.lastSave) {
                 const saveDate = new Date(appData.lastSave);
                 const timeString = saveDate.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-                const source = appData.isFirebaseConnected ? " (مزامنة سحابية)" : " (محلي)";
-                lastSaveElement.textContent = `آخر تحديث: ${timeString}${source}`;
+                lastSaveElement.textContent = `آخر تحديث: ${timeString}`;
+            }
+        }
+
+        // تحديث حالة Firebase
+        function updateFirebaseStatus(isConnected) {
+            const statusElement = document.getElementById('firebase-status');
+            
+            if (isConnected) {
+                statusElement.className = 'firebase-status online';
+                statusElement.querySelector('.status-dot').className = 'status-dot online';
+                statusElement.querySelector('span').textContent = 'متصـل بـ Firebase';
+                document.getElementById('notification-status').textContent = 'مفعّل';
+                document.getElementById('notification-status').style.color = 'green';
             } else {
-                lastSaveElement.textContent = '';
+                statusElement.className = 'firebase-status offline';
+                statusElement.querySelector('.status-dot').className = 'status-dot offline';
+                statusElement.querySelector('span').textContent = 'غير متصل';
+                document.getElementById('notification-status').textContent = 'محلي فقط';
+                document.getElementById('notification-status').style.color = 'orange';
+            }
+        }
+
+        // تحديث حالة الاتصال
+        function updateConnectionStatus(isConnected) {
+            const dot = document.getElementById('firebase-connection-dot');
+            const text = document.getElementById('firebase-connection-text');
+            
+            if (isConnected) {
+                dot.className = 'status-dot active';
+                text.textContent = 'متصل - جاهز';
+                text.style.color = '#2ecc71';
+            } else {
+                dot.className = 'status-dot error';
+                text.textContent = 'غير متصل';
+                text.style.color = '#e74c3c';
             }
         }
 
@@ -1813,10 +1843,13 @@
                         updateHistory(this);
                         updateReminders();
                         
-                        // إرسال إشعار لمقدم الرعاية
-                        sendCaregiverNotification(this);
+                        // إرسال إشعار لمقدم الرعاية عند أخذ الدواء
+                        if (this.checked) {
+                            sendNotificationToCaregiver(this);
+                        }
                     });
                     
+                    // إضافة حدث للنقر على علامة الاختيار
                     const checkmark = checkbox.nextElementSibling;
                     if (checkmark) {
                         checkmark.addEventListener('click', function() {
@@ -1841,7 +1874,9 @@
                 medicationItem.classList.add('checked');
                 appData.medications[medKey] = {
                     taken: true,
-                    timestamp: new Date().toISOString()
+                    timestamp: new Date().toISOString(),
+                    medication: medName,
+                    time: time
                 };
             } else {
                 medicationItem.classList.add('status-missed');
@@ -1853,6 +1888,177 @@
             if (saveData) {
                 autoSaveData();
             }
+        }
+
+        // إرسال إشعار لمقدم الرعاية
+        async function sendNotificationToCaregiver(checkbox) {
+            if (!appData.caregiverNotificationsEnabled || !appData.caregiverToken) {
+                console.log('⚠️ إشعارات مقدم الرعاية غير مفعلة أو لم يتم إعداد الرمز');
+                return;
+            }
+            
+            const medName = checkbox.getAttribute('data-med');
+            const timeSlot = checkbox.getAttribute('data-time');
+            const timeSlotName = getTimeSlotName(timeSlot);
+            const isTaken = checkbox.checked;
+            
+            try {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const dateString = now.toLocaleDateString('ar-EG');
+                
+                const emoji = isTaken ? '✅' : '❌';
+                const action = isTaken ? 'أخذ' : 'ألغى';
+                
+                const title = `${emoji} ${appData.patientName} ${action} دواء`;
+                const body = `${medName} - ${timeSlotName}\nالوقت: ${timeString}`;
+                
+                // حفظ الإشعار في Firestore
+                await db.collection('notifications').add({
+                    to: appData.caregiverToken,
+                    notification: {
+                        title: title,
+                        body: body
+                    },
+                    data: {
+                        medication: medName,
+                        time: timeString,
+                        date: dateString,
+                        patientId: appData.patientId,
+                        patientName: appData.patientName,
+                        timeSlot: timeSlotName,
+                        action: action,
+                        type: 'medication_taken'
+                    },
+                    sentBy: appData.patientId,
+                    sentAt: new Date().toISOString(),
+                    status: 'pending'
+                });
+                
+                // تسجيل الإشعار المرسل
+                const notificationRecord = {
+                    id: Date.now(),
+                    medication: medName,
+                    timeSlot: timeSlotName,
+                    time: timeString,
+                    status: 'sent',
+                    timestamp: new Date().toISOString()
+                };
+                
+                appData.sentNotifications.unshift(notificationRecord);
+                if (appData.sentNotifications.length > 10) {
+                    appData.sentNotifications = appData.sentNotifications.slice(0, 10);
+                }
+                
+                updateSentNotificationsDisplay();
+                autoSaveData();
+                
+                showNotyNotification('تم الإرسال', `تم إرسال إشعار لمقدم الرعاية عن ${medName}`, 'success');
+                console.log(`✅ تم إرسال إشعار لمقدم الرعاية عن ${medName}`);
+                
+            } catch (error) {
+                console.error('❌ خطأ في إرسال الإشعار:', error);
+                showNotyNotification('فشل الإرسال', 'تعذر إرسال الإشعار لمقدم الرعاية', 'error');
+            }
+        }
+
+        // إرسال إشعار جماعي لمجموعة أدوية
+        async function sendGroupNotification(timeSlot) {
+            if (!appData.caregiverToken) {
+                showNotyNotification('خطأ', 'الرجاء إدخال رمز FCM لمقدم الرعاية أولاً', 'error');
+                return;
+            }
+            
+            const timeSlotName = getTimeSlotName(timeSlot);
+            const medsInSlot = allMedications.filter(med => med.time === timeSlot);
+            const takenMeds = medsInSlot.filter(med => {
+                const medKey = `${med.name}-${timeSlot}`;
+                return appData.medications[medKey];
+            });
+            
+            try {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                
+                const title = `📋 ${appData.patientName} - ${timeSlotName}`;
+                const body = `تم أخذ ${takenMeds.length} من ${medsInSlot.length} دواء\n${takenMeds.map(m => m.name).join(', ')}`;
+                
+                await db.collection('notifications').add({
+                    to: appData.caregiverToken,
+                    notification: {
+                        title: title,
+                        body: body
+                    },
+                    data: {
+                        timeSlot: timeSlotName,
+                        patientName: appData.patientName,
+                        takenCount: takenMeds.length,
+                        totalCount: medsInSlot.length,
+                        time: timeString,
+                        type: 'group_summary'
+                    },
+                    sentAt: new Date().toISOString(),
+                    status: 'pending'
+                });
+                
+                showNotyNotification('تم الإرسال', `تم إرسال ملخص ${timeSlotName} لمقدم الرعاية`, 'success');
+                
+            } catch (error) {
+                console.error('❌ خطأ في إرسال الإشعار الجماعي:', error);
+                showNotyNotification('فشل الإرسال', 'تعذر إرسال الملخص', 'error');
+            }
+        }
+
+        // إرسال ملخص يومي
+        async function sendDailySummary() {
+            if (!appData.caregiverToken) {
+                showNotyNotification('خطأ', 'الرجاء إدخال رمز FCM لمقدم الرعاية أولاً', 'error');
+                return;
+            }
+            
+            const takenMeds = Object.keys(appData.medications).length;
+            const totalMeds = allMedications.length;
+            const percentage = Math.round((takenMeds / totalMeds) * 100);
+            
+            try {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const dateString = now.toLocaleDateString('ar-EG');
+                
+                const title = `📊 ${appData.patientName} - ملخص اليوم`;
+                const body = `تم أخذ ${takenMeds} من ${totalMeds} دواء (${percentage}%)\nآخر تحديث: ${timeString}`;
+                
+                await db.collection('notifications').add({
+                    to: appData.caregiverToken,
+                    notification: {
+                        title: title,
+                        body: body
+                    },
+                    data: {
+                        patientName: appData.patientName,
+                        takenCount: takenMeds,
+                        totalCount: totalMeds,
+                        percentage: percentage,
+                        date: dateString,
+                        time: timeString,
+                        type: 'daily_summary'
+                    },
+                    sentAt: new Date().toISOString(),
+                    status: 'pending'
+                });
+                
+                showNotyNotification('تم الإرسال', 'تم إرسال الملخص اليومي لمقدم الرعاية', 'success');
+                
+            } catch (error) {
+                console.error('❌ خطأ في إرسال الملخص:', error);
+                showNotyNotification('فشل الإرسال', 'تعذر إرسال الملخص اليومي', 'error');
+            }
+        }
+
+        // الحصول على اسم وقت الدواء
+        function getTimeSlotName(timeKey) {
+            const timeSlot = medicationTimes.find(t => t.time === timeKey);
+            return timeSlot ? timeSlot.name : timeKey;
         }
 
         // تحديث التقدم
@@ -1880,8 +2086,7 @@
                 medication: medName,
                 status: isChecked ? 'taken' : 'missed',
                 time: timeString,
-                timestamp: now.toISOString(),
-                by: appData.patientName || 'مستخدم'
+                timestamp: now.toISOString()
             };
             
             appData.history.unshift(historyEntry);
@@ -1900,395 +2105,101 @@
             
             if (appData.history.length === 0) {
                 emptyHistory.style.display = 'block';
+                historyList.innerHTML = '';
                 return;
             }
             
             emptyHistory.style.display = 'none';
             const recentHistory = appData.history.slice(0, 10);
             
-            historyList.innerHTML = '';
-            
+            let html = '';
             recentHistory.forEach(entry => {
-                const historyItem = document.createElement('div');
-                historyItem.className = 'history-item';
-                
                 const statusClass = entry.status === 'taken' ? 'status-taken-badge' : 'status-missed-badge';
                 const statusText = entry.status === 'taken' ? 'تم أخذه' : 'ملغي';
                 
-                historyItem.innerHTML = `
-                    <div class="history-time">${entry.time}</div>
-                    <div class="history-med">${entry.medication}</div>
-                    <div class="history-status ${statusClass}">${statusText}</div>
+                html += `
+                    <div class="history-item">
+                        <div class="history-time">${entry.time}</div>
+                        <div class="history-med">${entry.medication}</div>
+                        <div class="history-status ${statusClass}">${statusText}</div>
+                    </div>
                 `;
-                
-                historyList.appendChild(historyItem);
             });
+            
+            historyList.innerHTML = html;
         }
 
-        // تحديث واجهة مقدم الرعاية
-        function updateCaregiverUI() {
-            const statusDot = document.getElementById('caregiver-status-dot');
-            const statusText = document.getElementById('caregiver-status-text');
-            const toggleButton = document.getElementById('toggle-caregiver-notifications');
+        // تحديث عرض الإشعارات المرسلة
+        function updateSentNotificationsDisplay() {
+            const container = document.getElementById('notifications-sent-list');
             
-            if (appData.caregiverNotifications.enabled && appData.caregiverNotifications.contactInfo) {
-                statusDot.className = 'status-dot active';
-                statusText.textContent = 'مفعل';
-                toggleButton.innerHTML = '<i class="fas fa-bell-slash"></i> إيقاف الإشعارات';
-                toggleButton.classList.add('btn-warning');
-                toggleButton.classList.remove('btn-caregiver');
-            } else {
-                statusDot.className = 'status-dot inactive';
-                statusText.textContent = 'غير مفعل';
-                toggleButton.innerHTML = '<i class="fas fa-bell"></i> تفعيل الإشعارات';
-                toggleButton.classList.add('btn-caregiver');
-                toggleButton.classList.remove('btn-warning');
-            }
-        }
-
-        // تحديث سجل إشعارات مقدم الرعاية
-        function updateCaregiverNotificationHistory() {
-            const historyContainer = document.getElementById('caregiver-notification-history');
-            
-            if (!appData.caregiverNotifications.notificationsHistory || 
-                appData.caregiverNotifications.notificationsHistory.length === 0) {
-                historyContainer.innerHTML = `
+            if (appData.sentNotifications.length === 0) {
+                container.innerHTML = `
                     <div class="empty-history">
-                        <i class="fas fa-history"></i>
-                        <p>لا توجد إشعارات مرسلة</p>
+                        <i class="fas fa-paper-plane"></i>
+                        <p>لم يتم إرسال أي إشعارات بعد</p>
                     </div>
                 `;
                 return;
             }
             
-            const recentHistory = appData.caregiverNotifications.notificationsHistory.slice(0, 5);
             let html = '';
-            
-            recentHistory.forEach(entry => {
-                const time = new Date(entry.timestamp).toLocaleTimeString('ar-EG', { 
+            appData.sentNotifications.slice(0, 5).forEach(notification => {
+                const time = new Date(notification.timestamp).toLocaleTimeString('ar-EG', { 
                     hour: '2-digit', 
                     minute: '2-digit' 
                 });
-                const statusClass = entry.status === 'success' ? 'success' : 
-                                   entry.status === 'error' ? 'error' : 'pending';
                 
                 html += `
-                    <div class="notification-entry ${statusClass}">
-                        <div><strong>${time}</strong> - ${entry.medication}</div>
-                        <small>${entry.message || ''}</small>
+                    <div class="notification-entry success">
+                        <div><strong>${time}</strong> - ${notification.medication}</div>
+                        <small>${notification.timeSlot}</small>
                     </div>
                 `;
             });
             
-            historyContainer.innerHTML = html;
+            container.innerHTML = html;
         }
 
-        // إرسال إشعار لمقدم الرعاية
-        async function sendCaregiverNotification(checkbox) {
-            if (!appData.caregiverNotifications.enabled || 
-                !appData.caregiverNotifications.contactInfo || 
-                !checkbox.checked) {
-                return;
+        // تحديث واجهة المستخدم مع بيانات Firebase
+        function updateUIWithFirebaseData(data) {
+            if (!data) return;
+            
+            if (data.patientName) {
+                document.getElementById('patient-name-input').value = data.patientName;
+                document.getElementById('patient-name').textContent = data.patientName;
             }
             
-            const medName = checkbox.getAttribute('data-med');
-            const timeSlot = checkbox.getAttribute('data-time');
-            const timeSlotName = getTimeSlotName(timeSlot);
-            const now = new Date();
-            const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-            const dateString = now.toLocaleDateString('ar-EG');
-            
-            // حساب التقدم
-            const totalMeds = allMedications.length;
-            const takenMeds = Object.keys(appData.medications).length;
-            const progressPercent = Math.round((takenMeds / totalMeds) * 100);
-            
-            // الحصول على حالة المريض
-            const patientStatus = getPatientStatus();
-            
-            // إنشاء الرسالة
-            let message = appData.caregiverNotifications.messageTemplate
-                .replace(/\[MEDICATION\]/g, medName)
-                .replace(/\[TIME\]/g, `${timeSlotName} (${timeString})`)
-                .replace(/\[DATE\]/g, dateString)
-                .replace(/\[STATUS\]/g, patientStatus)
-                .replace(/\[PROGRESS\]/g, progressPercent);
-            
-            // إضافة معلومات إضافية
-            message += `\n\nمعلومات إضافية:
-• المريض: ${appData.patientName}
-• إجمالي الأدوية اليوم: ${totalMeds}
-• الأدوية المأخوذة: ${takenMeds}
-• الأدوية المتبقية: ${totalMeds - takenMeds}`;
-            
-            // تسجيل محاولة الإرسال
-            const notificationEntry = {
-                medication: medName,
-                timestamp: now.toISOString(),
-                status: 'pending',
-                message: `جارٍ إرسال إشعار حول ${medName}`,
-                contactType: appData.caregiverNotifications.contactType,
-                contactInfo: appData.caregiverNotifications.contactInfo
-            };
-            
-            appData.caregiverNotifications.notificationsHistory.unshift(notificationEntry);
-            if (appData.caregiverNotifications.notificationsHistory.length > 10) {
-                appData.caregiverNotifications.notificationsHistory = 
-                    appData.caregiverNotifications.notificationsHistory.slice(0, 10);
+            if (data.caregiverName) {
+                document.getElementById('caregiver-name').value = data.caregiverName;
             }
             
-            updateCaregiverNotificationHistory();
-            
-            try {
-                // إرسال الإشعار حسب نوع الاتصال
-                const contactType = appData.caregiverNotifications.contactType;
-                const contactInfo = appData.caregiverNotifications.contactInfo;
-                
-                switch(contactType) {
-                    case 'whatsapp':
-                        await sendWhatsAppNotification(contactInfo, message);
-                        break;
-                    case 'email':
-                        await sendEmailNotification(contactInfo, `إشعار دواء - ${appData.patientName}`, message);
-                        break;
-                    case 'sms':
-                        await sendSMSNotification(contactInfo, message);
-                        break;
-                    case 'firebase':
-                        await sendFirebaseNotification(contactInfo, medName, message);
-                        break;
-                    default:
-                        throw new Error(`نوع الاتصال غير معروف: ${contactType}`);
-                }
-                
-                // تحديث حالة الإشعار
-                notificationEntry.status = 'success';
-                notificationEntry.message = `تم إرسال إشعار حول ${medName} إلى مقدم الرعاية`;
-                
-                showNotyNotification(
-                    'تم إرسال الإشعار',
-                    `تم إرسال إشعار لمقدم الرعاية حول ${medName}`,
-                    'success'
-                );
-                
-            } catch (error) {
-                console.error('❌ خطأ في إرسال الإشعار:', error);
-                
-                notificationEntry.status = 'error';
-                notificationEntry.message = `فشل إرسال الإشعار: ${error.message}`;
-                
-                showNotyNotification(
-                    'فشل إرسال الإشعار',
-                    'تعذر إرسال الإشعار لمقدم الرعاية',
-                    'error'
-                );
+            if (data.caregiverToken) {
+                document.getElementById('caregiver-fcm-token').value = data.caregiverToken;
             }
             
-            updateCaregiverNotificationHistory();
-            autoSaveData();
-        }
-
-        // الحصول على اسم وقت الدواء
-        function getTimeSlotName(timeKey) {
-            const timeSlot = medicationTimes.find(t => t.time === timeKey);
-            return timeSlot ? timeSlot.name : timeKey;
-        }
-
-        // الحصول على حالة المريض
-        function getPatientStatus() {
-            const takenMeds = Object.keys(appData.medications).length;
-            const totalMeds = allMedications.length;
-            const percentage = Math.round((takenMeds / totalMeds) * 100);
-            
-            if (percentage === 0) return 'لم يبدأ اليوم بعد';
-            if (percentage < 30) return 'في بداية اليوم';
-            if (percentage < 70) return 'متوسط الإنجاز';
-            if (percentage < 100) return 'قرب الانتهاء';
-            return 'أكمل جميع أدويته اليوم';
-        }
-
-        // إرسال إشعار واتساب
-        async function sendWhatsAppNotification(phoneNumber, message) {
-            // تنظيف رقم الهاتف
-            const cleanPhone = phoneNumber.replace(/\D/g, '');
-            
-            // إنشاء رابط واتساب
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
-            
-            // فتح نافذة جديدة لواتساب
-            window.open(whatsappUrl, '_blank');
-            
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    console.log(`✅ إشعار واتساب تم إرساله إلى: ${cleanPhone}`);
-                    resolve();
-                }, 1000);
-            });
-        }
-
-        // إرسال بريد إلكتروني
-        async function sendEmailNotification(email, subject, body) {
-            const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            
-            // فتح عميل البريد الإلكتروني
-            window.location.href = mailtoLink;
-            
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    console.log(`✅ إشعار بريد إلكتروني تم إرساله إلى: ${email}`);
-                    resolve();
-                }, 1000);
-            });
-        }
-
-        // إرسال رسالة نصية
-        async function sendSMSNotification(phoneNumber, message) {
-            // تنظيف رقم الهاتف
-            const cleanPhone = phoneNumber.replace(/\D/g, '');
-            
-            // إنشاء رابط الرسالة النصية
-            const smsUrl = `sms:${cleanPhone}?body=${encodeURIComponent(message)}`;
-            
-            // فتح تطبيق الرسائل
-            window.location.href = smsUrl;
-            
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    console.log(`✅ إشعار رسالة نصية تم إرساله إلى: ${cleanPhone}`);
-                    resolve();
-                }, 1000);
-            });
-        }
-
-        // إرسال إشعار Firebase
-        async function sendFirebaseNotification(patientId, medication, message) {
-            if (!db || !appData.isFirebaseConnected) {
-                throw new Error('Firebase غير متصل');
-            }
-            
-            try {
-                // حفظ الإشعار في Firebase
-                await db.collection('notifications').add({
-                    patientId: patientId,
-                    medication: medication,
-                    message: message,
-                    timestamp: new Date().toISOString(),
-                    read: false,
-                    type: 'medication_taken'
-                });
-                
-                console.log(`✅ إشعار Firebase تم إرساله لـ: ${patientId}`);
-                return true;
-            } catch (error) {
-                console.error('❌ خطأ في إرسال إشعار Firebase:', error);
-                throw error;
-            }
-        }
-
-        // بدء نظام التذكيرات
-        function startReminderSystem() {
-            if (notificationInterval) {
-                clearInterval(notificationInterval);
-            }
-            
-            notificationInterval = setInterval(() => {
-                checkReminders();
-                updateUpcomingTimeSlots();
-            }, 60000);
-            
-            checkReminders();
-            updateUpcomingTimeSlots();
-        }
-
-        // التحقق من التذكيرات
-        function checkReminders() {
-            if (!appData.notificationsEnabled) return;
-            
-            const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
-            
-            medicationTimes.forEach(timeSlot => {
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
-                const hasUntakenMeds = medsInSlot.some(med => {
-                    const medKey = `${med.name}-${med.time}`;
-                    return !appData.medications[medKey];
-                });
-                
-                if (!hasUntakenMeds) return;
-                
-                const reminderTime = new Date();
-                reminderTime.setHours(timeSlot.hour);
-                reminderTime.setMinutes(timeSlot.minute - appData.notificationSettings.reminderBefore);
-                reminderTime.setSeconds(0);
-                
-                const timeDiff = Math.abs(reminderTime - now);
-                if (timeDiff < 60000) {
-                    sendReminderNotification(timeSlot, medsInSlot);
-                }
-            });
-        }
-
-        // إرسال إشعار تذكير
-        function sendReminderNotification(timeSlot, medications) {
-            const untakenMeds = medications.filter(med => {
-                const medKey = `${med.name}-${timeSlot.time}`;
-                return !appData.medications[medKey];
-            });
-            
-            if (untakenMeds.length === 0) return;
-            
-            const medNames = untakenMeds.map(med => med.name).join(', ');
-            const title = `⏰ وقت الأدوية - ${timeSlot.name}`;
-            const body = `يجب أخذ: ${medNames}`;
-            
-            showNotyNotification(title, body, 'warning');
-            sendBrowserNotification(title, body);
-            
-            const historyEntry = {
-                type: 'reminder',
-                time: new Date().toLocaleTimeString('ar-EG'),
-                message: `تذكير: ${timeSlot.name} - ${medNames}`,
-                timestamp: new Date().toISOString()
-            };
-            
-            appData.history.unshift(historyEntry);
-            if (appData.history.length > 20) {
-                appData.history = appData.history.slice(0, 20);
-            }
-            
-            updateHistoryList();
-            autoSaveData();
-        }
-
-        // تحديث الأوقات القادمة
-        function updateUpcomingTimeSlots() {
-            const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
-            
-            document.querySelectorAll('.time-slot').forEach(slot => {
-                slot.classList.remove('upcoming');
-            });
-            
-            medicationTimes.forEach(timeSlot => {
-                const timeDiff = (timeSlot.hour * 60 + timeSlot.minute) - (currentHour * 60 + currentMinute);
-                
-                if (timeDiff > 0 && timeDiff <= 60) {
-                    const slotElement = document.querySelector(`.time-slot[data-time="${timeSlot.time}"]`);
-                    if (slotElement) {
-                        slotElement.classList.add('upcoming');
+            if (data.medications) {
+                allMedications.forEach(med => {
+                    const checkbox = document.getElementById(med.id);
+                    if (checkbox) {
+                        const medKey = `${med.name}-${med.time}`;
+                        const shouldBeChecked = data.medications[medKey] ? true : false;
+                        
+                        if (checkbox.checked !== shouldBeChecked) {
+                            checkbox.checked = shouldBeChecked;
+                            updateMedicationUI(checkbox, false);
+                        }
                     }
-                }
-            });
+                });
+                
+                updateProgress();
+            }
         }
 
         // تحديث التذكيرات
         function updateReminders() {
             updateTodayNotifications();
             updateNextReminder();
-            updateUpcomingTimeSlots();
         }
 
         // تحديث التذكيرات اليوم
@@ -2348,154 +2259,48 @@
             const currentMinute = now.getMinutes();
             
             let nextReminder = null;
-            let nextReminderTime = null;
             
             medicationTimes.forEach(timeSlot => {
-                if (timeSlot.hour < currentHour || (timeSlot.hour === currentHour && timeSlot.minute <= currentMinute)) {
-                    return;
-                }
-                
-                const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
-                const hasUntakenMeds = medsInSlot.some(med => {
-                    const medKey = `${med.name}-${timeSlot.time}`;
-                    return !appData.medications[medKey];
-                });
-                
-                if (!hasUntakenMeds) return;
-                
-                const reminderTime = new Date();
-                reminderTime.setHours(timeSlot.hour);
-                reminderTime.setMinutes(timeSlot.minute - appData.notificationSettings.reminderBefore);
-                reminderTime.setSeconds(0);
-                
-                if (!nextReminderTime || reminderTime < nextReminderTime) {
-                    nextReminderTime = reminderTime;
-                    nextReminder = {
-                        timeSlot: timeSlot,
-                        medications: medsInSlot,
-                        time: reminderTime
-                    };
+                if (timeSlot.hour > currentHour || (timeSlot.hour === currentHour && timeSlot.minute > currentMinute)) {
+                    const medsInSlot = allMedications.filter(med => med.time === timeSlot.time);
+                    const hasUntakenMeds = medsInSlot.some(med => {
+                        const medKey = `${med.name}-${timeSlot.time}`;
+                        return !appData.medications[medKey];
+                    });
+                    
+                    if (hasUntakenMeds && (!nextReminder || timeSlot.hour < nextReminder.hour)) {
+                        nextReminder = timeSlot;
+                    }
                 }
             });
             
             const reminderElement = document.getElementById('next-reminder');
             if (nextReminder) {
-                const timeString = nextReminder.time.toLocaleTimeString('ar-EG', { 
-                    hour: '2-digit', 
-                    minute: '2-digit' 
-                });
-                const medNames = nextReminder.medications.map(med => med.name).join(', ');
-                
+                const timeString = `${nextReminder.hour}:${nextReminder.minute.toString().padStart(2, '0')}`;
                 document.getElementById('next-reminder-time').textContent = timeString;
-                document.getElementById('next-reminder-med').textContent = medNames;
+                document.getElementById('next-reminder-med').textContent = nextReminder.name;
                 reminderElement.style.display = 'block';
             } else {
                 reminderElement.style.display = 'none';
             }
         }
 
-        // إظهار إشعار Noty
-        function showNotyNotification(title, message, type = 'success') {
-            new Noty({
-                type: type,
-                layout: 'bottomRight',
-                theme: 'nest',
-                text: `<strong>${title}</strong><br>${message}`,
-                timeout: 10000,
-                progressBar: true,
-                closeWith: ['click', 'button'],
-                animation: {
-                    open: 'noty_effects_open',
-                    close: 'noty_effects_close'
-                }
-            }).show();
-        }
-
-        // إرسال إشعار المتصفح
-        function sendBrowserNotification(title, body) {
-            if (!("Notification" in window)) {
-                console.log("هذا المتصفح لا يدعم إشعارات سطح المكتب");
-                return;
-            }
-            
-            if (Notification.permission === "granted") {
-                const notification = new Notification(title, {
-                    body: body,
-                    icon: '/icon.png',
-                    tag: 'medication-reminder',
-                    renotify: true,
-                    requireInteraction: true
-                });
-                
-                notification.onclick = function() {
-                    window.focus();
-                    notification.close();
-                };
-            } else if (Notification.permission !== "denied") {
-                Notification.requestPermission().then(permission => {
-                    if (permission === "granted") {
-                        appData.notificationSettings.permissionGranted = true;
-                        autoSaveData();
-                    }
-                });
-            }
-        }
-
-        // التحقق من إذن الإشعارات
-        function checkNotificationPermission() {
-            if ("Notification" in window) {
-                if (Notification.permission === "granted") {
-                    appData.notificationSettings.permissionGranted = true;
-                    document.getElementById('request-permission').style.display = 'none';
-                } else {
-                    document.getElementById('request-permission').style.display = 'block';
-                }
-            }
-        }
-
-        // إضافة أحداث للأزرار
+        // تهيئة الأزرار
         function initButtons() {
+            // أزرار إعدادات مقدم الرعاية
+            document.getElementById('save-caregiver-settings').addEventListener('click', saveCaregiverSettings);
+            document.getElementById('test-caregiver-notification').addEventListener('click', testCaregiverNotification);
+            document.getElementById('get-fcm-token').addEventListener('click', showMyFCMToken);
+            document.getElementById('copy-my-token').addEventListener('click', copyMyFCMToken);
+            document.getElementById('send-summary-notification').addEventListener('click', sendDailySummary);
+            
             // أزرار النظام الأساسية
             document.getElementById('reset-day').addEventListener('click', resetDay);
             document.getElementById('save-data').addEventListener('click', manualSaveData);
-            document.getElementById('generate-share').addEventListener('click', generateShareLink);
-            document.getElementById('copy-link').addEventListener('click', copyShareLink);
-            document.getElementById('clear-history').addEventListener('click', clearHistory);
+            document.getElementById('mark-all-taken').addEventListener('click', markAllTaken);
             document.getElementById('sync-now').addEventListener('click', syncNow);
+            document.getElementById('clear-history').addEventListener('click', clearHistory);
             document.getElementById('export-data').addEventListener('click', exportData);
-            
-            // أزرار الإشعارات
-            document.getElementById('request-permission').addEventListener('click', requestNotificationPermission);
-            document.getElementById('test-notification').addEventListener('click', testNotification);
-            
-            // أحداث إعدادات الإشعارات
-            document.getElementById('enable-notifications').addEventListener('change', function() {
-                appData.notificationsEnabled = this.checked;
-                autoSaveData();
-                if (this.checked) {
-                    startReminderSystem();
-                } else {
-                    if (notificationInterval) {
-                        clearInterval(notificationInterval);
-                    }
-                }
-            });
-            
-            document.getElementById('reminder-before').addEventListener('change', function() {
-                appData.notificationSettings.reminderBefore = parseInt(this.value);
-                autoSaveData();
-                updateReminders();
-            });
-            
-            document.getElementById('reminder-repeat').addEventListener('change', function() {
-                appData.notificationSettings.reminderRepeat = parseInt(this.value);
-                autoSaveData();
-            });
-            
-            document.getElementById('reminder-sound').addEventListener('change', function() {
-                appData.notificationSettings.reminderSound = this.value;
-                autoSaveData();
-            });
             
             // أحداث بيانات المريض
             document.getElementById('patient-name-input').addEventListener('change', function() {
@@ -2504,141 +2309,110 @@
                 autoSaveData();
             });
             
-            document.getElementById('caregiver-name').addEventListener('change', function() {
-                appData.caregiverName = this.value;
-                autoSaveData();
-            });
-            
             document.getElementById('patient-id-input').addEventListener('change', function() {
                 const newPatientId = this.value.trim() || "patient_001";
                 if (newPatientId !== appData.patientId) {
                     appData.patientId = newPatientId;
                     autoSaveData();
-                    
-                    if (appData.isFirebaseConnected) {
-                        setupRealtimeSync();
-                        showNotyNotification(
-                            'تم تغيير المعرف',
-                            `تم تغيير معرف المريض إلى: ${newPatientId}`,
-                            'info'
-                        );
-                    }
+                    setupRealtimeSync();
+                    showNotyNotification('تم التغيير', `تم تغيير المعرف إلى: ${newPatientId}`, 'info');
                 }
             });
             
-            // أزرار مقدم الرعاية
-            document.getElementById('toggle-caregiver-notifications').addEventListener('click', toggleCaregiverNotifications);
-            document.getElementById('save-caregiver-settings').addEventListener('click', saveCaregiverSettings);
-            document.getElementById('test-caregiver-notification').addEventListener('click', testCaregiverNotification);
-        }
-
-        // تفعيل/إيقاف إشعارات مقدم الرعاية
-        function toggleCaregiverNotifications() {
-            appData.caregiverNotifications.enabled = !appData.caregiverNotifications.enabled;
-            
-            if (appData.caregiverNotifications.enabled && !appData.caregiverNotifications.contactInfo) {
-                showNotyNotification(
-                    'يرجى إدخال جهة الاتصال',
-                    'الرجاء إدخال رقم الهاتف أو البريد الإلكتروني لمقدم الرعاية',
-                    'warning'
-                );
-                appData.caregiverNotifications.enabled = false;
-            }
-            
-            updateCaregiverUI();
-            autoSaveData();
-            
-            const status = appData.caregiverNotifications.enabled ? 'مفعلة' : 'معطلة';
-            showNotyNotification(
-                `إشعارات مقدم الرعاية ${status}`,
-                `تم ${status} إشعارات مقدم الرعاية`,
-                appData.caregiverNotifications.enabled ? 'success' : 'info'
-            );
+            // أزرار إرسال إشعارات المجموعات
+            document.querySelectorAll('.send-notification-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const timeSlot = this.getAttribute('data-time');
+                    sendGroupNotification(timeSlot);
+                });
+            });
         }
 
         // حفظ إعدادات مقدم الرعاية
         function saveCaregiverSettings() {
-            appData.caregiverNotifications.contactType = document.getElementById('caregiver-contact-type').value;
-            appData.caregiverNotifications.contactInfo = document.getElementById('caregiver-contact').value.trim();
-            appData.caregiverNotifications.messageTemplate = document.getElementById('caregiver-message-template').value;
+            appData.caregiverName = document.getElementById('caregiver-name').value.trim();
+            appData.caregiverToken = document.getElementById('caregiver-fcm-token').value.trim();
             
-            if (appData.caregiverNotifications.enabled && !appData.caregiverNotifications.contactInfo) {
-                showNotyNotification(
-                    'خطأ في الحفظ',
-                    'الرجاء إدخال جهة الاتصال لمقدم الرعاية',
-                    'error'
-                );
+            if (!appData.caregiverToken) {
+                showNotyNotification('خطأ', 'الرجاء إدخال رمز FCM لمقدم الرعاية', 'error');
                 return;
             }
             
-            updateCaregiverUI();
             autoSaveData();
             
-            showNotyNotification(
-                'تم الحفظ',
-                'تم حفظ إعدادات مقدم الرعاية بنجاح',
-                'success'
-            );
+            showNotyNotification('تم الحفظ', 'تم حفظ إعدادات مقدم الرعاية بنجاح', 'success');
         }
 
         // اختبار إشعار مقدم الرعاية
-        function testCaregiverNotification() {
-            if (!appData.caregiverNotifications.contactInfo) {
-                showNotyNotification(
-                    'خطأ في الاختبار',
-                    'الرجاء إدخال جهة الاتصال لمقدم الرعاية أولاً',
-                    'error'
-                );
+        async function testCaregiverNotification() {
+            if (!appData.caregiverToken) {
+                showNotyNotification('خطأ', 'الرجاء إدخال رمز FCM لمقدم الرعاية أولاً', 'error');
                 return;
             }
             
-            // استخدام دواء وهمي للاختبار
-            const testCheckbox = document.createElement('input');
-            testCheckbox.type = 'checkbox';
-            testCheckbox.checked = true;
-            testCheckbox.setAttribute('data-med', 'دواء تجريبي');
-            testCheckbox.setAttribute('data-time', 'test');
-            
-            sendCaregiverNotification(testCheckbox);
-            
-            showNotyNotification(
-                'اختبار الإشعار',
-                'جارٍ إرسال إشعار اختبار لمقدم الرعاية',
-                'info'
-            );
+            try {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                
+                await db.collection('notifications').add({
+                    to: appData.caregiverToken,
+                    notification: {
+                        title: '🔔 اختبار النظام',
+                        body: `مرحباً ${appData.caregiverName}! هذا اختبار من ${appData.patientName}\nالوقت: ${timeString}`
+                    },
+                    data: {
+                        type: 'test',
+                        patientName: appData.patientName,
+                        time: timeString
+                    },
+                    sentAt: new Date().toISOString(),
+                    status: 'pending'
+                });
+                
+                showNotyNotification('تم الإرسال', 'تم إرسال إشعار اختبار لمقدم الرعاية', 'success');
+                
+            } catch (error) {
+                console.error('❌ خطأ في اختبار الإشعار:', error);
+                showNotyNotification('فشل الإرسال', 'تعذر إرسال إشعار الاختبار', 'error');
+            }
         }
 
-        // طلب إذن الإشعارات
-        function requestNotificationPermission() {
-            if (!("Notification" in window)) {
-                showNotyNotification('غير مدعوم', 'هذا المتصفح لا يدعم إشعارات سطح المكتب', 'error');
+        // عرض رمز FCM الخاص بالمريض
+        function showMyFCMToken() {
+            if (!appData.fcmToken) {
+                showNotyNotification('خطأ', 'تعذر الحصول على رمز FCM. تأكد من السماح بالإشعارات', 'error');
                 return;
             }
             
-            Notification.requestPermission().then(permission => {
-                if (permission === "granted") {
-                    appData.notificationSettings.permissionGranted = true;
-                    document.getElementById('request-permission').style.display = 'none';
-                    autoSaveData();
-                    showNotyNotification('تم التفويض', 'تم منح إذن الإشعارات بنجاح!', 'success');
-                } else {
-                    showNotyNotification('تم الرفض', 'لم يتم منح إذن الإشعارات', 'warning');
-                }
-            });
+            const box = document.getElementById('my-fcm-token-box');
+            const display = document.getElementById('my-fcm-token-display');
+            
+            display.textContent = appData.fcmToken;
+            box.style.display = 'block';
+            
+            showNotyNotification('تم العرض', 'تم عرض رمز FCM الخاص بك', 'info');
         }
 
-        // اختبار الإشعار
-        function testNotification() {
-            showNotyNotification(
-                '🔔 اختبار الإشعارات',
-                'هذا إشعار اختبار لنظام تذكير الأدوية',
-                'info'
-            );
+        // نسخ رمز FCM الخاص بالمريض
+        function copyMyFCMToken() {
+            if (!appData.fcmToken) {
+                showNotyNotification('خطأ', 'لا يوجد رمز FCM متاح', 'error');
+                return;
+            }
             
-            sendBrowserNotification(
-                '🔔 اختبار الإشعارات',
-                'هذا إشعار اختبار لنظام تذكير الأدوية'
-            );
+            navigator.clipboard.writeText(appData.fcmToken)
+                .then(() => {
+                    showNotyNotification('تم النسخ', 'تم نسخ رمز FCM إلى الحافظة', 'success');
+                })
+                .catch(() => {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = appData.fcmToken;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showNotyNotification('تم النسخ', 'تم نسخ رمز FCM', 'success');
+                });
         }
 
         // حفظ البيانات يدويًا
@@ -2671,41 +2445,23 @@
             }
         }
 
-        // إنشاء رابط المشاركة
-        function generateShareLink() {
-            const patientName = encodeURIComponent(appData.patientName);
-            const patientId = encodeURIComponent(appData.patientId);
-            const shareUrl = `${window.location.origin}${window.location.pathname}?patient=${patientId}&name=${patientName}`;
-            
-            appData.shareLink = shareUrl;
-            document.getElementById('share-link').value = shareUrl;
-            document.getElementById('share-link-container').classList.add('active');
-            
-            autoSaveData();
-            
-            showNotyNotification(
-                'تم إنشاء الرابط',
-                `معرف المريض: ${appData.patientId}`,
-                'success'
-            );
-        }
-
-        // نسخ رابط المشاركة
-        function copyShareLink() {
-            const shareLinkInput = document.getElementById('share-link');
-            shareLinkInput.select();
-            shareLinkInput.setSelectionRange(0, 99999);
-            
-            navigator.clipboard.writeText(shareLinkInput.value)
-                .then(() => {
-                    showNotyNotification('تم النسخ', 'تم نسخ الرابط بنجاح!', 'success');
-                })
-                .catch(err => {
-                    console.error('❌ فشل نسخ الرابط:', err);
-                    shareLinkInput.select();
-                    document.execCommand('copy');
-                    showNotyNotification('تم النسخ', 'تم نسخ الرابط!', 'success');
+        // تعليم جميع الأدوية كمأخوذة
+        function markAllTaken() {
+            if (confirm('هل تريد تعليم جميع أدوية اليوم كمأخوذة؟')) {
+                allMedications.forEach(med => {
+                    const checkbox = document.getElementById(med.id);
+                    if (checkbox && !checkbox.checked) {
+                        checkbox.checked = true;
+                        updateMedicationUI(checkbox, false);
+                    }
                 });
+                
+                updateProgress();
+                autoSaveData();
+                
+                showNotyNotification('تم التعليم', 'تم تعليم جميع الأدوية كمأخوذة', 'success');
+                updateReminders();
+            }
         }
 
         // مزامنة الآن
@@ -2719,6 +2475,7 @@
                 await autoSaveData();
                 showSyncNotification("جاري المزامنة...");
                 
+                // تحميل البيانات من Firebase
                 const firebaseData = await loadFromFirebase();
                 if (firebaseData) {
                     updateUIWithFirebaseData(firebaseData);
@@ -2733,7 +2490,6 @@
         // تحميل البيانات من Firebase
         async function loadFromFirebase() {
             if (!db || !appData.isFirebaseConnected) {
-                console.log("⚠️ Firebase غير متصل، تحميل محلي فقط");
                 return null;
             }
             
@@ -2742,73 +2498,16 @@
                 
                 if (doc.exists) {
                     const data = doc.data();
-                    console.log("✅ تم تحميل البيانات من Firebase:", data);
+                    console.log("✅ تم تحميل البيانات من Firebase");
                     return data;
                 } else {
-                    console.log("ℹ️ لا توجد بيانات على Firebase، سيتم إنشاء جديدة");
+                    console.log("ℹ️ لا توجد بيانات على Firebase");
                     return null;
                 }
             } catch (error) {
                 console.error("❌ خطأ في تحميل البيانات من Firebase:", error);
-                return null;
+                throw error;
             }
-        }
-
-        // تحديث واجهة المستخدم مع بيانات Firebase
-        function updateUIWithFirebaseData(data) {
-            if (!data) return;
-            
-            if (data.patientName && data.patientName !== appData.patientName) {
-                document.getElementById('patient-name-input').value = data.patientName;
-                document.getElementById('patient-name').textContent = data.patientName;
-                appData.patientName = data.patientName;
-            }
-            
-            if (data.caregiverName && data.caregiverName !== appData.caregiverName) {
-                document.getElementById('caregiver-name').value = data.caregiverName;
-                appData.caregiverName = data.caregiverName;
-            }
-            
-            if (data.notificationSettings) {
-                appData.notificationSettings = data.notificationSettings;
-                updateNotificationSettings();
-            }
-            
-            if (data.caregiverNotifications) {
-                appData.caregiverNotifications = data.caregiverNotifications;
-                updateCaregiverUI();
-                updateCaregiverNotificationHistory();
-            }
-            
-            if (data.medications) {
-                Object.keys(data.medications).forEach(medKey => {
-                    if (JSON.stringify(appData.medications[medKey]) !== JSON.stringify(data.medications[medKey])) {
-                        appData.medications[medKey] = data.medications[medKey];
-                    }
-                });
-                
-                allMedications.forEach(med => {
-                    const checkbox = document.getElementById(med.id);
-                    if (checkbox) {
-                        const medKey = `${med.name}-${med.time}`;
-                        const shouldBeChecked = data.medications[medKey] ? true : false;
-                        
-                        if (checkbox.checked !== shouldBeChecked) {
-                            checkbox.checked = shouldBeChecked;
-                            updateMedicationUI(checkbox, false);
-                        }
-                    }
-                });
-                
-                updateProgress();
-            }
-            
-            if (data.history && JSON.stringify(data.history) !== JSON.stringify(appData.history)) {
-                appData.history = data.history;
-                updateHistoryList();
-            }
-            
-            updateReminders();
         }
 
         // مسح السجل
@@ -2823,10 +2522,16 @@
 
         // تصدير البيانات
         function exportData() {
-            const dataStr = JSON.stringify(appData, null, 2);
+            const exportData = {
+                ...appData,
+                exportDate: new Date().toISOString(),
+                exportVersion: '1.0'
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
             const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
             
-            const exportFileDefaultName = `medtracker_${appData.patientId}_${new Date().toISOString().split('T')[0]}.json`;
+            const exportFileDefaultName = `patient_data_${appData.patientId}_${new Date().toISOString().split('T')[0]}.json`;
             
             const linkElement = document.createElement('a');
             linkElement.setAttribute('href', dataUri);
@@ -2836,34 +2541,53 @@
             showNotyNotification('تم التصدير', 'تم تصدير البيانات بنجاح.', 'success');
         }
 
-        // التحقق من وجود معرف المريض في الرابط
-        function checkUrlForPatientId() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const urlPatientId = urlParams.get('patient');
-            const urlPatientName = urlParams.get('name');
-            
-            if (urlPatientId) {
-                appData.patientId = urlPatientId;
-                document.getElementById('patient-id-input').value = urlPatientId;
-                
-                if (urlPatientName) {
-                    appData.patientName = decodeURIComponent(urlPatientName);
-                    document.getElementById('patient-name-input').value = appData.patientName;
-                    document.getElementById('patient-name').textContent = appData.patientName;
+        // إظهار إشعار Noty
+        function showNotyNotification(title, message, type = 'success') {
+            new Noty({
+                type: type,
+                layout: 'bottomRight',
+                theme: 'nest',
+                text: `<strong>${title}</strong><br>${message}`,
+                timeout: 5000,
+                progressBar: true,
+                closeWith: ['click', 'button'],
+                animation: {
+                    open: 'noty_effects_open',
+                    close: 'noty_effects_close'
                 }
-                
-                console.log(`✅ تم تحميل معرف المريض من الرابط: ${urlPatientId}`);
-                
-                if (appData.isFirebaseConnected) {
-                    setupRealtimeSync();
-                }
-            }
+            }).show();
         }
 
-        // تشغيل التحقق من الرابط بعد تهيئة Firebase
-        setTimeout(() => {
-            checkUrlForPatientId();
-        }, 1000);
+        // إظهار مؤشر الحفظ
+        function showSaveIndicator() {
+            const indicator = document.getElementById('save-indicator');
+            indicator.classList.remove('show');
+            void indicator.offsetWidth;
+            indicator.classList.add('show');
+        }
+
+        // إظهار إشعار المزامنة
+        function showSyncNotification(message) {
+            const indicator = document.getElementById('save-indicator');
+            indicator.innerHTML = `<i class="fas fa-sync-alt"></i> ${message}`;
+            indicator.classList.remove('show');
+            void indicator.offsetWidth;
+            indicator.classList.add('show');
+        }
+
+        // الاستماع لتغييرات حالة الاتصال
+        window.addEventListener('online', () => {
+            updateConnectionStatus(true);
+            showNotyNotification('تم استعادة الاتصال', 'تم الاتصال بالإنترنت', 'success');
+        });
+        
+        window.addEventListener('offline', () => {
+            updateConnectionStatus(false);
+            showNotyNotification('فقدان الاتصال', 'فقد الاتصال بالإنترنت', 'warning');
+        });
+
+        // تحديث التذكيرات كل دقيقة
+        setInterval(updateReminders, 60000);
     </script>
 </body>
 </html>
